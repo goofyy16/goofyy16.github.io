@@ -3,61 +3,90 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chat Giveaway Picker</title>
+<title>Holiday Giveaway Picker</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Mountains+of+Christmas:wght@700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#16131f; --panel:#201b2e; --line:#3a3352; --text:#f1edf9; --muted:#a79fbd;
-  --accent:#9b6bff; --win:#ffd54a; --ok:#4fd1a1; --bad:#ff6b7a;
+  --bg:#0c1827; --bg2:#14283f; --panel:rgba(22,40,62,.82); --line:#35577c; --text:#f3f8ff; --muted:#9db6d1;
+  --accent:#d6403f; --accent2:#2f9a63; --win:#ffd76a; --ok:#5fdca4; --bad:#ff8a8a;
   font-family:"Bricolage Grotesque",system-ui,sans-serif;
 }
 @media (prefers-color-scheme: light){
-  :root{--bg:#f4f1fb; --panel:#fff; --line:#d9d2ec; --text:#1d1730; --muted:#6a6286; --accent:#6a3fe0; --win:#b8860b;}
+  :root{--bg:#e6f1fa; --bg2:#fbfdff; --panel:rgba(255,255,255,.88); --line:#b6cde3; --text:#14263a; --muted:#52708f; --accent:#c4302f; --accent2:#1f7a4c; --win:#a8730a;}
 }
 *{box-sizing:border-box}
 html,body{margin:0}
-body{background:var(--bg);color:var(--text);min-height:100vh;padding:max(20px,env(safe-area-inset-top)) 20px 40px}
-main{max-width:980px;margin:0 auto}
-h1{font-size:clamp(1.8rem,4vw,2.6rem);font-weight:800;letter-spacing:-.02em;margin:8px 0 4px}
+body{background:linear-gradient(180deg,var(--bg2) 0%,var(--bg) 60%);background-attachment:fixed;color:var(--text);min-height:100vh;padding:0 20px 40px;position:relative}
+body::before{content:"";display:block;height:10px;margin:0 -20px 18px;background:repeating-linear-gradient(135deg,var(--accent) 0 18px,#fff 18px 36px,var(--accent2) 36px 54px,#fff 54px 72px)}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+main{max-width:980px;margin:0 auto;position:relative;z-index:1}
+h1{font-family:"Mountains of Christmas","Bricolage Grotesque",serif;font-size:clamp(2.4rem,6vw,3.8rem);font-weight:700;letter-spacing:.01em;margin:8px 0 4px;line-height:1.05}
+h1 .tree{color:var(--accent2)}
 .sub{color:var(--muted);margin:0 0 24px;max-width:60ch}
-.setup{display:grid;grid-template-columns:1fr 1fr auto;gap:12px;align-items:end;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px}
+.setup{display:grid;grid-template-columns:1fr 1fr auto;gap:12px;align-items:end;background:var(--panel);backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:10px;padding:16px}
 label{display:block;font-size:.85rem;color:var(--muted);margin-bottom:6px}
-input[type=text]{width:100%;font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:10px 12px}
-input[type=text]:focus,button:focus-visible,input[type=checkbox]:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+input[type=text]{width:100%;font:inherit;color:var(--text);background:rgba(0,0,0,.22);border:1px solid var(--line);border-radius:6px;padding:10px 12px}
+@media (prefers-color-scheme: light){input[type=text]{background:#fff}}
+input[type=text]:focus,button:focus-visible,input[type=checkbox]:focus-visible{outline:2px solid var(--win);outline-offset:2px}
+input[type=checkbox]{accent-color:var(--accent2)}
 button{font:inherit;font-weight:600;border:0;border-radius:6px;padding:10px 18px;cursor:pointer;background:var(--accent);color:#fff}
 button.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
 button:disabled{opacity:.4;cursor:not-allowed}
+#drawBtn{background:var(--accent2)}
 .opts{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 22px;font-size:.9rem}
 .opts label{display:flex;gap:8px;align-items:center;margin:0;color:var(--text)}
 .status{display:flex;align-items:center;gap:8px;margin:14px 2px;color:var(--muted);font-size:.9rem}
 .dot{width:10px;height:10px;border-radius:50%;background:var(--muted)}
 .dot.on{background:var(--ok)} .dot.err{background:var(--bad)}
 .grid{display:grid;grid-template-columns:1.6fr 1fr;gap:16px}
-.stage{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:24px;display:flex;flex-direction:column;gap:18px;min-height:380px}
-.drum{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;border:2px dashed var(--line);border-radius:10px;padding:16px;overflow:hidden}
-.name{font-size:clamp(2rem,7vw,4.2rem);font-weight:800;letter-spacing:-.02em;word-break:break-word;line-height:1.05}
-.name.placeholder{font-size:1.1rem;font-weight:400;color:var(--muted)}
-.drum.won{border-style:solid;border-color:var(--win)}
+.stage{background:var(--panel);backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:10px;padding:24px;display:flex;flex-direction:column;gap:18px;min-height:380px}
+.drum{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;border:3px dashed var(--accent);border-radius:14px;padding:16px;overflow:hidden}
+.name{font-family:"Mountains of Christmas","Bricolage Grotesque",serif;font-size:clamp(2.4rem,8vw,5rem);font-weight:700;word-break:break-word;line-height:1.05}
+.name.placeholder{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-size:1.1rem;font-weight:400;color:var(--muted)}
+.drum.won{border-style:solid;border-color:var(--win);box-shadow:0 0 28px -4px var(--win)}
 .drum.won .name{color:var(--win)}
 .controls{display:flex;flex-wrap:wrap;gap:10px}
-.side{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;min-height:380px}
-.side h2{font-size:1rem;margin:0 0 4px}
+.side{background:var(--panel);backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;min-height:380px}
+.side h2{font-family:"Mountains of Christmas","Bricolage Grotesque",serif;font-size:1.5rem;margin:0 0 4px}
 .count{color:var(--muted);font-size:.9rem;margin-bottom:10px}
 ul{list-style:none;margin:0;padding:0;overflow:auto;flex:1;max-height:340px}
 li{padding:6px 0;border-bottom:1px solid var(--line);font-size:.95rem;word-break:break-all}
 li.w{color:var(--win);font-weight:600}
 .winners{margin-top:14px}
 .winners h3{font-size:.9rem;color:var(--muted);margin:0 0 6px;font-weight:600}
+[hidden]{display:none!important}
+.modes{display:flex;flex-wrap:wrap;gap:8px}
+.modes label{position:relative;margin:0;color:var(--text)}
+.modes input{position:absolute;opacity:0;inset:0}
+.modes span{display:inline-block;padding:8px 14px;border:1px solid var(--line);border-radius:999px;font-weight:600;font-size:.9rem;cursor:pointer}
+.modes input:checked + span{background:var(--accent2);border-color:var(--accent2);color:#fff}
+.modes input:focus-visible + span{outline:2px solid var(--win);outline-offset:2px}
+.modes input:disabled + span{opacity:.5;cursor:not-allowed}
+.arena{width:100%}
+.race{display:grid;gap:6px}
+.lane{display:grid;grid-template-columns:96px 1fr;gap:8px;align-items:center;font-size:.85rem;text-align:left}
+.who{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.track{position:relative;height:28px;border-bottom:2px dashed var(--line);border-right:4px solid var(--win)}
+.sleigh{position:absolute;bottom:0;font-size:1.4rem;line-height:1.1}
+.lane.first .who{color:var(--win);font-weight:700}
+.tree-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.orn{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:.8rem;min-width:0;transition:opacity .3s}
+.bulb{position:relative;width:46px;height:46px;border-radius:50%;background:var(--c);opacity:.3;transition:opacity .08s,transform .08s,box-shadow .08s}
+.bulb::before{content:"";position:absolute;top:-7px;left:50%;width:16px;height:9px;margin-left:-8px;background:var(--muted);border-radius:2px}
+.orn.lit .bulb,.orn.pick .bulb{opacity:1;transform:scale(1.14);box-shadow:0 0 24px 7px var(--c)}
+.lbl{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.orn.pick .lbl{color:var(--win);font-weight:700}
+.arena.done .orn:not(.pick){opacity:.3}
 @media (max-width:760px){.setup{grid-template-columns:1fr}.grid{grid-template-columns:1fr}}
-@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
+<canvas id="snow" aria-hidden="true"></canvas>
 <main>
-  <h1>Chat giveaway picker</h1>
-  <p class="sub">Pick a keyword, connect to a Twitch channel, and let chat type it to enter. When you’re ready, draw a random winner from everyone who entered.</p>
+  <h1><span class="tree" aria-hidden="true">&#127876;</span> Holiday giveaway <span aria-hidden="true">&#10052;</span></h1>
+  <p class="sub">Pick a keyword, connect to a Twitch channel, and let chat type it to enter. When the stockings are full, draw a random winner.</p>
 
   <section class="setup" aria-label="Giveaway setup">
     <div>
@@ -80,7 +109,12 @@ li.w{color:var(--win);font-weight:600}
 
   <div class="grid">
     <section class="stage" aria-label="Draw">
-      <div class="drum" id="drum" aria-live="polite"><div class="name placeholder" id="name">Connect, open entries, then draw.</div></div>
+      <div class="modes" role="radiogroup" aria-label="Draw style">
+        <label><input type="radio" name="mode" value="classic" checked><span>Classic draw</span></label>
+        <label><input type="radio" name="mode" value="race"><span>Sleigh race</span></label>
+        <label><input type="radio" name="mode" value="tree"><span>Light the tree</span></label>
+      </div>
+      <div class="drum" id="drum" aria-live="polite"><div class="arena" id="arena" hidden></div><div class="name placeholder" id="name">Connect, open entries, then pull a name from the stocking.</div></div>
       <div class="controls">
         <button id="openBtn" class="ghost" disabled>Open entries</button>
         <button id="drawBtn" disabled>Draw winner</button>
@@ -89,11 +123,11 @@ li.w{color:var(--win);font-weight:600}
     </section>
 
     <aside class="side">
-      <h2>Entrants</h2>
+      <h2>On the nice list</h2>
       <div class="count" id="count">0 entered · entries closed</div>
       <ul id="list"></ul>
       <div class="winners" id="winnersBox" hidden>
-        <h3>Winners so far</h3>
+        <h3>Gifts delivered to</h3>
         <ul id="winnerList"></ul>
       </div>
     </aside>
@@ -117,6 +151,8 @@ li.w{color:var(--win);font-weight:600}
     $('openBtn').disabled = !connected || drawing;
     $('openBtn').textContent = entriesOpen ? 'Close entries' : 'Open entries';
     $('drawBtn').disabled = drawing || eligible().length === 0;
+    $('resetBtn').disabled = drawing;
+    document.querySelectorAll('input[name=mode]').forEach(r => r.disabled = drawing);
     $('count').textContent = entrants.size + ' entered · entries ' + (entriesOpen ? 'open' : 'closed');
     $('connectBtn').textContent = connected ? 'Disconnect' : 'Connect to chat';
   }
@@ -199,37 +235,128 @@ li.w{color:var(--win);font-weight:600}
     return a[0] % n;
   }
 
+  function shuffle(a){ a = a.slice(); for (let i = a.length - 1; i > 0; i--){ const j = randInt(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+  function el(tag, cls, text){ const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
+  const COLORS = ['#d6403f', '#2f9a63', '#ffd76a', '#4aa3ff'];
+
+  function finish(winner){
+    const arena = $('arena'), nameEl = $('name');
+    arena.hidden = true; arena.textContent = ''; arena.className = 'arena';
+    nameEl.hidden = false; nameEl.textContent = winner.display;
+    $('drum').classList.add('won');
+    winners.add(winner.login);
+    drawing = false;
+    renderList(); renderWinners(); burst();
+  }
+
   function draw(){
     const pool = eligible();
     if (!pool.length || drawing) return;
     entriesOpen = false; drawing = true;
-    const winner = pool[randInt(pool.length)];
-    const drum = $('drum'), nameEl = $('name');
+    const mode = document.querySelector('input[name=mode]:checked').value;
+    const drum = $('drum'), nameEl = $('name'), arena = $('arena');
     drum.classList.remove('won'); nameEl.classList.remove('placeholder');
+    arena.textContent = ''; arena.className = 'arena';
     updateUI();
 
-    const finish = () => {
-      nameEl.textContent = winner.display;
-      drum.classList.add('won');
-      winners.add(winner.login);
-      drawing = false;
-      renderList(); renderWinners();
-    };
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches){ finish(pool[randInt(pool.length)]); return; }
 
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches){ finish(); return; }
+    if (mode === 'race') return raceMode(pool);
+    if (mode === 'tree') return treeMode(pool);
+
+    // Classic: shuffle names, slow down, land on the winner
+    const winner = pool[randInt(pool.length)];
+    arena.hidden = true; nameEl.hidden = false;
     const start = performance.now(), duration = 3000;
     (function tick(){
       const t = (performance.now() - start) / duration;
-      if (t >= 1){ finish(); return; }
+      if (t >= 1){ finish(winner); return; }
       nameEl.textContent = pool[randInt(pool.length)].display;
-      setTimeout(tick, 50 + 350 * t * t);   // slows down toward the end
+      setTimeout(tick, 50 + 350 * t * t);
     })();
+  }
+
+  // Sleigh race: up to 8 random entrants race; whoever crosses the line first wins
+  function raceMode(pool){
+    const arena = $('arena'); $('name').hidden = true; arena.hidden = false; arena.classList.add('race');
+    const racers = shuffle(pool).slice(0, 8).map(p => {
+      const lane = el('div', 'lane'), track = el('div', 'track'), sleigh = el('span', 'sleigh', '\u{1F6F7}');
+      lane.append(el('span', 'who', p.display), track); track.append(sleigh); arena.append(lane);
+      return {...p, pos: 0, lane, sleigh};
+    });
+    const timer = setInterval(() => {
+      let first = null;
+      for (const r of racers){
+        r.pos += 0.4 + randInt(100) / 100 * 3.2;
+        r.sleigh.style.left = Math.min(r.pos, 100) * 0.93 + '%';
+        if (r.pos >= 100 && (!first || r.pos > first.pos)) first = r;
+      }
+      if (first){ clearInterval(timer); first.lane.classList.add('first'); setTimeout(() => finish(first), 1500); }
+    }, 70);
+  }
+
+  // Light the tree: ornaments flash at random, slow down, and one stays lit
+  function treeMode(pool){
+    const arena = $('arena'); $('name').hidden = true; arena.hidden = false; arena.classList.add('tree-grid');
+    const winner = pool[randInt(pool.length)];
+    const n = Math.min(pool.length, 12);
+    const slots = shuffle([winner, ...shuffle(pool.filter(p => p.login !== winner.login)).slice(0, n - 1)]);
+    const wi = slots.indexOf(winner);
+    const orns = slots.map((p, i) => {
+      const o = el('div', 'orn'), b = el('div', 'bulb');
+      b.style.setProperty('--c', COLORS[i % 4]);
+      o.append(b, el('div', 'lbl', p.display)); arena.append(o); return o;
+    });
+    const seq = []; let prev = -1;
+    const total = 16 + randInt(8);
+    for (let i = 0; i < total - 1; i++){ let k; do { k = randInt(n); } while (n > 1 && k === prev); seq.push(k); prev = k; }
+    if (n > 1 && seq[seq.length - 1] === wi) seq[seq.length - 1] = (wi + 1) % n;
+    seq.push(wi);
+    let last = null;
+    (function step(i){
+      if (last) last.classList.remove('lit');
+      if (i >= seq.length){ orns[wi].classList.add('pick'); arena.classList.add('done'); setTimeout(() => finish(winner), 1600); return; }
+      last = orns[seq[i]]; last.classList.add('lit');
+      setTimeout(() => step(i + 1), 90 + i * i * 0.45);
+    })(0);
   }
 
   function renderWinners(){
     const ul = $('winnerList'); ul.textContent = '';
     winners.forEach(l => { const li = document.createElement('li'); li.className = 'w'; li.textContent = entrants.get(l) || l; ul.appendChild(li); });
     $('winnersBox').hidden = winners.size === 0;
+  }
+
+  // ---- Snow + confetti ----
+  const cv = $('snow'), cx = cv.getContext('2d');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let W = 0, H = 0, flakes = [], bits = [];
+  function size(){ W = cv.width = innerWidth; H = cv.height = innerHeight; }
+  size(); addEventListener('resize', size);
+  const dark = () => matchMedia('(prefers-color-scheme: dark)').matches;
+  if (!reduce){
+    for (let i = 0; i < 90; i++) flakes.push({x: Math.random(), y: Math.random(), r: 1 + Math.random() * 2.6, v: .25 + Math.random() * .7, p: Math.random() * 6});
+    (function frame(t){
+      cx.clearRect(0, 0, W, H);
+      cx.fillStyle = dark() ? 'rgba(255,255,255,.8)' : 'rgba(120,160,200,.7)';
+      for (const f of flakes){
+        f.y += f.v * 0.0009; if (f.y > 1.02){ f.y = -.02; f.x = Math.random(); }
+        const x = f.x * W + Math.sin(t / 3200 + f.p) * 14;
+        cx.beginPath(); cx.arc(x, f.y * H, f.r, 0, 6.3); cx.fill();
+      }
+      const cols = ['#d6403f', '#2f9a63', '#ffd76a', '#ffffff'];
+      bits = bits.filter(b => b.y < H + 20);
+      for (const b of bits){
+        b.vy += .12; b.x += b.vx; b.y += b.vy; b.a += b.va;
+        cx.save(); cx.translate(b.x, b.y); cx.rotate(b.a); cx.fillStyle = b.c; cx.fillRect(-4, -2, 8, 4); cx.restore();
+      }
+      requestAnimationFrame(frame);
+    })(0);
+  }
+  function burst(){
+    if (reduce) return;
+    const cols = ['#d6403f', '#2f9a63', '#ffd76a', '#ffffff'];
+    for (let i = 0; i < 140; i++) bits.push({x: W / 2, y: H * .4, vx: (Math.random() - .5) * 14, vy: -Math.random() * 11, a: 0, va: (Math.random() - .5) * .4, c: cols[i % 4]});
   }
 
   // ---- Events ----
@@ -241,9 +368,9 @@ li.w{color:var(--win);font-weight:600}
   $('drawBtn').onclick = draw;
   $('resetBtn').onclick = () => {
     entrants.clear(); winners.clear(); renderList(); renderWinners();
-    $('drum').classList.remove('won');
+    $('drum').classList.remove('won'); $('arena').hidden = true; $('name').hidden = false;
     $('name').className = 'name placeholder';
-    $('name').textContent = 'Connect, open entries, then draw.';
+    $('name').textContent = 'Connect, open entries, then pull a name from the stocking.';
   };
   ['channel','keyword'].forEach(id => $(id).addEventListener('keydown', e => { if (e.key === 'Enter') $('connectBtn').click(); }));
   updateUI();
