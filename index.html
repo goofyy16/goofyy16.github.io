@@ -3,378 +3,140 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Holiday Giveaway Picker</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Mountains+of+Christmas:wght@700&display=swap" rel="stylesheet">
+<title>My Projects</title>
 <style>
 :root{
-  --bg:#0c1827; --bg2:#14283f; --panel:rgba(22,40,62,.82); --line:#35577c; --text:#f3f8ff; --muted:#9db6d1;
-  --accent:#d6403f; --accent2:#2f9a63; --win:#ffd76a; --ok:#5fdca4; --bad:#ff8a8a;
-  font-family:"Bricolage Grotesque",system-ui,sans-serif;
+  --bg:#f6f7f9; --card:#fff; --line:#dfe3ea; --text:#161a22; --muted:#5d6676; --accent:#3b5bdb;
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
 }
-@media (prefers-color-scheme: light){
-  :root{--bg:#e6f1fa; --bg2:#fbfdff; --panel:rgba(255,255,255,.88); --line:#b6cde3; --text:#14263a; --muted:#52708f; --accent:#c4302f; --accent2:#1f7a4c; --win:#a8730a;}
+@media (prefers-color-scheme: dark){
+  :root{--bg:#12141a; --card:#1b1e27; --line:#2d3240; --text:#eceff5; --muted:#9aa3b5; --accent:#7c97ff;}
 }
 *{box-sizing:border-box}
-html,body{margin:0}
-body{background:linear-gradient(180deg,var(--bg2) 0%,var(--bg) 60%);background-attachment:fixed;color:var(--text);min-height:100vh;padding:0 20px 40px;position:relative}
-body::before{content:"";display:block;height:10px;margin:0 -20px 18px;background:repeating-linear-gradient(135deg,var(--accent) 0 18px,#fff 18px 36px,var(--accent2) 36px 54px,#fff 54px 72px)}
-#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
-main{max-width:980px;margin:0 auto;position:relative;z-index:1}
-h1{font-family:"Mountains of Christmas","Bricolage Grotesque",serif;font-size:clamp(2.4rem,6vw,3.8rem);font-weight:700;letter-spacing:.01em;margin:8px 0 4px;line-height:1.05}
-h1 .tree{color:var(--accent2)}
-.sub{color:var(--muted);margin:0 0 24px;max-width:60ch}
-.setup{display:grid;grid-template-columns:1fr 1fr auto;gap:12px;align-items:end;background:var(--panel);backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:10px;padding:16px}
-label{display:block;font-size:.85rem;color:var(--muted);margin-bottom:6px}
-input[type=text]{width:100%;font:inherit;color:var(--text);background:rgba(0,0,0,.22);border:1px solid var(--line);border-radius:6px;padding:10px 12px}
-@media (prefers-color-scheme: light){input[type=text]{background:#fff}}
-input[type=text]:focus,button:focus-visible,input[type=checkbox]:focus-visible{outline:2px solid var(--win);outline-offset:2px}
-input[type=checkbox]{accent-color:var(--accent2)}
-button{font:inherit;font-weight:600;border:0;border-radius:6px;padding:10px 18px;cursor:pointer;background:var(--accent);color:#fff}
-button.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
-button:disabled{opacity:.4;cursor:not-allowed}
-#drawBtn{background:var(--accent2)}
-.opts{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 22px;font-size:.9rem}
-.opts label{display:flex;gap:8px;align-items:center;margin:0;color:var(--text)}
-.status{display:flex;align-items:center;gap:8px;margin:14px 2px;color:var(--muted);font-size:.9rem}
-.dot{width:10px;height:10px;border-radius:50%;background:var(--muted)}
-.dot.on{background:var(--ok)} .dot.err{background:var(--bad)}
-.grid{display:grid;grid-template-columns:1.6fr 1fr;gap:16px}
-.stage{background:var(--panel);backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:10px;padding:24px;display:flex;flex-direction:column;gap:18px;min-height:380px}
-.drum{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;border:3px dashed var(--accent);border-radius:14px;padding:16px;overflow:hidden}
-.name{font-family:"Mountains of Christmas","Bricolage Grotesque",serif;font-size:clamp(2.4rem,8vw,5rem);font-weight:700;word-break:break-word;line-height:1.05}
-.name.placeholder{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-size:1.1rem;font-weight:400;color:var(--muted)}
-.drum.won{border-style:solid;border-color:var(--win);box-shadow:0 0 28px -4px var(--win)}
-.drum.won .name{color:var(--win)}
-.controls{display:flex;flex-wrap:wrap;gap:10px}
-.side{background:var(--panel);backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;min-height:380px}
-.side h2{font-family:"Mountains of Christmas","Bricolage Grotesque",serif;font-size:1.5rem;margin:0 0 4px}
-.count{color:var(--muted);font-size:.9rem;margin-bottom:10px}
-ul{list-style:none;margin:0;padding:0;overflow:auto;flex:1;max-height:340px}
-li{padding:6px 0;border-bottom:1px solid var(--line);font-size:.95rem;word-break:break-all}
-li.w{color:var(--win);font-weight:600}
-.winners{margin-top:14px}
-.winners h3{font-size:.9rem;color:var(--muted);margin:0 0 6px;font-weight:600}
-[hidden]{display:none!important}
-.modes{display:flex;flex-wrap:wrap;gap:8px}
-.modes label{position:relative;margin:0;color:var(--text)}
-.modes input{position:absolute;opacity:0;inset:0}
-.modes span{display:inline-block;padding:8px 14px;border:1px solid var(--line);border-radius:999px;font-weight:600;font-size:.9rem;cursor:pointer}
-.modes input:checked + span{background:var(--accent2);border-color:var(--accent2);color:#fff}
-.modes input:focus-visible + span{outline:2px solid var(--win);outline-offset:2px}
-.modes input:disabled + span{opacity:.5;cursor:not-allowed}
-.arena{width:100%}
-.race{display:grid;gap:6px}
-.lane{display:grid;grid-template-columns:96px 1fr;gap:8px;align-items:center;font-size:.85rem;text-align:left}
-.who{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.track{position:relative;height:28px;border-bottom:2px dashed var(--line);border-right:4px solid var(--win)}
-.sleigh{position:absolute;bottom:0;font-size:1.4rem;line-height:1.1}
-.lane.first .who{color:var(--win);font-weight:700}
-.tree-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.orn{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:.8rem;min-width:0;transition:opacity .3s}
-.bulb{position:relative;width:46px;height:46px;border-radius:50%;background:var(--c);opacity:.3;transition:opacity .08s,transform .08s,box-shadow .08s}
-.bulb::before{content:"";position:absolute;top:-7px;left:50%;width:16px;height:9px;margin-left:-8px;background:var(--muted);border-radius:2px}
-.orn.lit .bulb,.orn.pick .bulb{opacity:1;transform:scale(1.14);box-shadow:0 0 24px 7px var(--c)}
-.lbl{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.orn.pick .lbl{color:var(--win);font-weight:700}
-.arena.done .orn:not(.pick){opacity:.3}
-@media (max-width:760px){.setup{grid-template-columns:1fr}.grid{grid-template-columns:1fr}}
+body{margin:0;background:var(--bg);color:var(--text);min-height:100vh;padding:max(24px,env(safe-area-inset-top)) 20px 48px}
+main{max-width:1000px;margin:0 auto}
+header{text-align:center;margin:24px 0 28px}
+h1{font-size:clamp(1.9rem,5vw,2.8rem);margin:0 0 8px;letter-spacing:-.02em}
+header p{color:var(--muted);margin:0 auto;max-width:56ch}
+.tools{display:flex;flex-direction:column;align-items:center;gap:14px;margin-bottom:24px}
+input[type=search]{width:min(420px,100%);font:inherit;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:11px 14px}
+input:focus-visible,a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.chips button{font:inherit;font-size:.85rem;color:var(--text);background:transparent;border:1px solid var(--line);border-radius:999px;padding:6px 14px;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
+.card{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;transition:transform .15s,border-color .15s}
+.card:hover{transform:translateY(-3px);border-color:var(--accent)}
+.icon{font-size:2rem;line-height:1}
+.card h2{font-size:1.15rem;margin:4px 0 0}
+.card p{margin:0;color:var(--muted);font-size:.93rem;line-height:1.45;flex:1}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.tags span{font-size:.72rem;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 9px}
+.empty{text-align:center;color:var(--muted);grid-column:1/-1;padding:40px 0}
+footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:40px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<canvas id="snow" aria-hidden="true"></canvas>
 <main>
-  <h1><span class="tree" aria-hidden="true">&#127876;</span> Holiday giveaway <span aria-hidden="true">&#10052;</span></h1>
-  <p class="sub">Pick a keyword, connect to a Twitch channel, and let chat type it to enter. When the stockings are full, draw a random winner.</p>
-
-  <section class="setup" aria-label="Giveaway setup">
-    <div>
-      <label for="channel">Twitch channel</label>
-      <input type="text" id="channel" placeholder="e.g. yourchannel" autocomplete="off" spellcheck="false">
-    </div>
-    <div>
-      <label for="keyword">Entry keyword</label>
-      <input type="text" id="keyword" placeholder="e.g. !enter" autocomplete="off" spellcheck="false">
-    </div>
-    <button id="connectBtn">Connect to chat</button>
-    <div class="opts">
-      <label><input type="checkbox" id="exact" checked> Message must be only the keyword</label>
-      <label><input type="checkbox" id="noRepeat" checked> Don’t pick the same person twice</label>
-      <label><input type="checkbox" id="noStreamer" checked> Exclude the channel owner</label>
-    </div>
-  </section>
-
-  <div class="status" role="status"><span class="dot" id="dot"></span><span id="statusText">Not connected</span></div>
-
-  <div class="grid">
-    <section class="stage" aria-label="Draw">
-      <div class="modes" role="radiogroup" aria-label="Draw style">
-        <label><input type="radio" name="mode" value="classic" checked><span>Classic draw</span></label>
-        <label><input type="radio" name="mode" value="race"><span>Sleigh race</span></label>
-        <label><input type="radio" name="mode" value="tree"><span>Light the tree</span></label>
-      </div>
-      <div class="drum" id="drum" aria-live="polite"><div class="arena" id="arena" hidden></div><div class="name placeholder" id="name">Connect, open entries, then pull a name from the stocking.</div></div>
-      <div class="controls">
-        <button id="openBtn" class="ghost" disabled>Open entries</button>
-        <button id="drawBtn" disabled>Draw winner</button>
-        <button id="resetBtn" class="ghost">Clear entries</button>
-      </div>
-    </section>
-
-    <aside class="side">
-      <h2>On the nice list</h2>
-      <div class="count" id="count">0 entered · entries closed</div>
-      <ul id="list"></ul>
-      <div class="winners" id="winnersBox" hidden>
-        <h3>Gifts delivered to</h3>
-        <ul id="winnerList"></ul>
-      </div>
-    </aside>
+  <header>
+    <h1 id="siteTitle"></h1>
+    <p id="siteTagline"></p>
+  </header>
+  <div class="tools">
+    <input type="search" id="search" placeholder="Search projects…" aria-label="Search projects">
+    <div class="chips" id="chips" role="group" aria-label="Filter by tag"></div>
   </div>
+  <div class="grid" id="grid"></div>
+  <footer id="footer"></footer>
 </main>
 
 <script>
-(() => {
-  const $ = id => document.getElementById(id);
-  const entrants = new Map();   // login -> display name
-  const winners = new Set();    // logins
-  let ws = null, channel = '', entriesOpen = false, drawing = false, wantConnected = false;
+/* =====================================================================
+   EDIT THIS SECTION TO CUSTOMIZE YOUR HOMEPAGE
+   ===================================================================== */
 
-  function setStatus(text, state){
-    $('statusText').textContent = text;
-    $('dot').className = 'dot' + (state ? ' ' + state : '');
+const SITE = {
+  title: "My Projects",
+  tagline: "A collection of things I've built. Pick one to try it out.",
+  footer: "© " + new Date().getFullYear() + " Your Name",
+  openInNewTab: false          // true = every project opens in a new tab
+};
+
+/* To add a project, copy one block, paste it, and change the values:
+     title        name shown on the card
+     description  one or two sentences
+     url          link to the project (relative like "twitch-giveaway/" or full like "https://...")
+     icon         any emoji
+     tags         labels used for the filter buttons (optional, can be [])
+     newTab       optional: true/false to override SITE.openInNewTab for this card
+*/
+const PROJECTS = [
+  {
+    title: "Holiday Giveaway Picker",
+    description: "Run Twitch chat giveaways with full-screen games like a wheel spin, slot machine and sleigh race.",
+    url: "twitch-giveaway/",
+    icon: "🎁",
+    tags: ["Twitch", "Tool"]
+  },
+  {
+    title: "Example Project",
+    description: "Replace this with a short description of what your project does.",
+    url: "https://example.com",
+    icon: "🚀",
+    tags: ["Demo"],
+    newTab: true
   }
+  // , { title: "...", description: "...", url: "...", icon: "✨", tags: [] }
+];
 
-  function updateUI(){
-    const connected = ws && ws.readyState === WebSocket.OPEN;
-    $('openBtn').disabled = !connected || drawing;
-    $('openBtn').textContent = entriesOpen ? 'Close entries' : 'Open entries';
-    $('drawBtn').disabled = drawing || eligible().length === 0;
-    $('resetBtn').disabled = drawing;
-    document.querySelectorAll('input[name=mode]').forEach(r => r.disabled = drawing);
-    $('count').textContent = entrants.size + ' entered · entries ' + (entriesOpen ? 'open' : 'closed');
-    $('connectBtn').textContent = connected ? 'Disconnect' : 'Connect to chat';
-  }
+/* =====================================================================
+   You shouldn't need to change anything below this line.
+   ===================================================================== */
 
-  function renderList(){
-    const list = $('list'); list.textContent = '';
-    for (const [login, display] of entrants){
-      const li = document.createElement('li');
-      li.textContent = display;
-      if (winners.has(login)) li.className = 'w';
-      list.appendChild(li);
-    }
-    list.scrollTop = list.scrollHeight;
-    updateUI();
-  }
+const $ = id => document.getElementById(id);
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+let activeTag = null;
 
-  function eligible(){
-    const out = [];
-    for (const [login, display] of entrants){
-      if ($('noRepeat').checked && winners.has(login)) continue;
-      if ($('noStreamer').checked && login === channel) continue;
-      out.push({login, display});
-    }
-    return out;
-  }
+document.title = SITE.title;
+$('siteTitle').textContent = SITE.title;
+$('siteTagline').textContent = SITE.tagline;
+$('footer').textContent = SITE.footer;
 
-  // ---- Twitch chat (anonymous, read-only IRC over WebSocket) ----
-  function connect(){
-    channel = $('channel').value.trim().toLowerCase().replace(/^#/, '');
-    if (!/^\w{3,25}$/.test(channel)){ setStatus('Enter a valid Twitch channel name.', 'err'); return; }
-    wantConnected = true;
-    setStatus('Connecting to #' + channel + '…');
-    ws = new WebSocket('wss://irc-ws.chat.twitch.tv:443');
-    ws.onopen = () => {
-      ws.send('CAP REQ :twitch.tv/tags');
-      ws.send('PASS SCHMOOPIIE');
-      ws.send('NICK justinfan' + Math.floor(10000 + Math.random() * 89999));
-      ws.send('JOIN #' + channel);
-    };
-    ws.onmessage = e => e.data.split('\r\n').forEach(handleLine);
-    ws.onerror = () => setStatus('Connection error. Check the channel name and try again.', 'err');
-    ws.onclose = () => {
-      if (wantConnected){ setStatus('Disconnected. Reconnecting…', 'err'); setTimeout(() => wantConnected && connect(), 3000); }
-      else setStatus('Not connected');
-      updateUI();
-    };
-    updateUI();
-  }
+const allTags = [...new Set(PROJECTS.flatMap(p => p.tags || []))].sort();
+function buildChips(){
+  const box = $('chips'); box.textContent = '';
+  if (!allTags.length) return;
+  [null, ...allTags].forEach(tag => {
+    const b = el('button', '', tag || 'All'); b.type = 'button';
+    b.setAttribute('aria-pressed', String(activeTag === tag));
+    b.onclick = () => { activeTag = tag; buildChips(); render(); };
+    box.append(b);
+  });
+}
 
-  function disconnect(){
-    wantConnected = false; entriesOpen = false;
-    if (ws) ws.close();
-    setStatus('Not connected'); updateUI();
-  }
+function safeUrl(u){
+  // block javascript: and similar; allow relative, http(s), mailto
+  try { const x = new URL(u, location.href); return ['http:', 'https:', 'mailto:'].includes(x.protocol) ? u : '#'; } catch (e) { return '#'; }
+}
 
-  function handleLine(line){
-    if (!line) return;
-    if (line.startsWith('PING')){ ws.send('PONG :tmi.twitch.tv'); return; }
-    if (/ 366 /.test(line)){ setStatus('Connected to #' + channel + ' — open entries when you’re ready.', 'on'); updateUI(); return; }
-    if (/ NOTICE /.test(line)){ return; }
-    const m = line.match(/^(?:@(\S+) )?:(\w+)!\S+ PRIVMSG #\S+ :(.*)$/);
-    if (!m || !entriesOpen) return;
-    const tags = {};
-    (m[1] || '').split(';').forEach(t => { const [k, v] = t.split('='); tags[k] = v; });
-    const login = m[2].toLowerCase();
-    const text = m[3].trim().toLowerCase();
-    const kw = $('keyword').value.trim().toLowerCase();
-    if (!kw) return;
-    const hit = $('exact').checked ? text === kw : text.split(/\s+/).includes(kw) || text.includes(kw);
-    if (hit && !entrants.has(login)){
-      entrants.set(login, tags['display-name'] || m[2]);
-      renderList();
-    }
-  }
+function render(){
+  const q = $('search').value.trim().toLowerCase(), grid = $('grid'); grid.textContent = '';
+  const list = PROJECTS.filter(p =>
+    (!activeTag || (p.tags || []).includes(activeTag)) &&
+    (!q || (p.title + ' ' + p.description + ' ' + (p.tags || []).join(' ')).toLowerCase().includes(q)));
+  if (!list.length){ grid.append(el('div', 'empty', 'No projects found.')); return; }
+  list.forEach(p => {
+    const a = el('a', 'card'); a.href = safeUrl(p.url);
+    if (p.newTab ?? SITE.openInNewTab){ a.target = '_blank'; a.rel = 'noopener noreferrer'; }
+    a.append(el('div', 'icon', p.icon || '📁'), el('h2', '', p.title), el('p', '', p.description || ''));
+    if ((p.tags || []).length){ const t = el('div', 'tags'); p.tags.forEach(x => t.append(el('span', '', x))); a.append(t); }
+    grid.append(a);
+  });
+}
 
-  // ---- Drawing ----
-  function randInt(n){
-    const a = new Uint32Array(1), limit = Math.floor(0x100000000 / n) * n;
-    do { crypto.getRandomValues(a); } while (a[0] >= limit);
-    return a[0] % n;
-  }
-
-  function shuffle(a){ a = a.slice(); for (let i = a.length - 1; i > 0; i--){ const j = randInt(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; }
-  function el(tag, cls, text){ const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
-  const COLORS = ['#d6403f', '#2f9a63', '#ffd76a', '#4aa3ff'];
-
-  function finish(winner){
-    const arena = $('arena'), nameEl = $('name');
-    arena.hidden = true; arena.textContent = ''; arena.className = 'arena';
-    nameEl.hidden = false; nameEl.textContent = winner.display;
-    $('drum').classList.add('won');
-    winners.add(winner.login);
-    drawing = false;
-    renderList(); renderWinners(); burst();
-  }
-
-  function draw(){
-    const pool = eligible();
-    if (!pool.length || drawing) return;
-    entriesOpen = false; drawing = true;
-    const mode = document.querySelector('input[name=mode]:checked').value;
-    const drum = $('drum'), nameEl = $('name'), arena = $('arena');
-    drum.classList.remove('won'); nameEl.classList.remove('placeholder');
-    arena.textContent = ''; arena.className = 'arena';
-    updateUI();
-
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches){ finish(pool[randInt(pool.length)]); return; }
-
-    if (mode === 'race') return raceMode(pool);
-    if (mode === 'tree') return treeMode(pool);
-
-    // Classic: shuffle names, slow down, land on the winner
-    const winner = pool[randInt(pool.length)];
-    arena.hidden = true; nameEl.hidden = false;
-    const start = performance.now(), duration = 3000;
-    (function tick(){
-      const t = (performance.now() - start) / duration;
-      if (t >= 1){ finish(winner); return; }
-      nameEl.textContent = pool[randInt(pool.length)].display;
-      setTimeout(tick, 50 + 350 * t * t);
-    })();
-  }
-
-  // Sleigh race: up to 8 random entrants race; whoever crosses the line first wins
-  function raceMode(pool){
-    const arena = $('arena'); $('name').hidden = true; arena.hidden = false; arena.classList.add('race');
-    const racers = shuffle(pool).slice(0, 8).map(p => {
-      const lane = el('div', 'lane'), track = el('div', 'track'), sleigh = el('span', 'sleigh', '\u{1F6F7}');
-      lane.append(el('span', 'who', p.display), track); track.append(sleigh); arena.append(lane);
-      return {...p, pos: 0, lane, sleigh};
-    });
-    const timer = setInterval(() => {
-      let first = null;
-      for (const r of racers){
-        r.pos += 0.4 + randInt(100) / 100 * 3.2;
-        r.sleigh.style.left = Math.min(r.pos, 100) * 0.93 + '%';
-        if (r.pos >= 100 && (!first || r.pos > first.pos)) first = r;
-      }
-      if (first){ clearInterval(timer); first.lane.classList.add('first'); setTimeout(() => finish(first), 1500); }
-    }, 70);
-  }
-
-  // Light the tree: ornaments flash at random, slow down, and one stays lit
-  function treeMode(pool){
-    const arena = $('arena'); $('name').hidden = true; arena.hidden = false; arena.classList.add('tree-grid');
-    const winner = pool[randInt(pool.length)];
-    const n = Math.min(pool.length, 12);
-    const slots = shuffle([winner, ...shuffle(pool.filter(p => p.login !== winner.login)).slice(0, n - 1)]);
-    const wi = slots.indexOf(winner);
-    const orns = slots.map((p, i) => {
-      const o = el('div', 'orn'), b = el('div', 'bulb');
-      b.style.setProperty('--c', COLORS[i % 4]);
-      o.append(b, el('div', 'lbl', p.display)); arena.append(o); return o;
-    });
-    const seq = []; let prev = -1;
-    const total = 16 + randInt(8);
-    for (let i = 0; i < total - 1; i++){ let k; do { k = randInt(n); } while (n > 1 && k === prev); seq.push(k); prev = k; }
-    if (n > 1 && seq[seq.length - 1] === wi) seq[seq.length - 1] = (wi + 1) % n;
-    seq.push(wi);
-    let last = null;
-    (function step(i){
-      if (last) last.classList.remove('lit');
-      if (i >= seq.length){ orns[wi].classList.add('pick'); arena.classList.add('done'); setTimeout(() => finish(winner), 1600); return; }
-      last = orns[seq[i]]; last.classList.add('lit');
-      setTimeout(() => step(i + 1), 90 + i * i * 0.45);
-    })(0);
-  }
-
-  function renderWinners(){
-    const ul = $('winnerList'); ul.textContent = '';
-    winners.forEach(l => { const li = document.createElement('li'); li.className = 'w'; li.textContent = entrants.get(l) || l; ul.appendChild(li); });
-    $('winnersBox').hidden = winners.size === 0;
-  }
-
-  // ---- Snow + confetti ----
-  const cv = $('snow'), cx = cv.getContext('2d');
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let W = 0, H = 0, flakes = [], bits = [];
-  function size(){ W = cv.width = innerWidth; H = cv.height = innerHeight; }
-  size(); addEventListener('resize', size);
-  const dark = () => matchMedia('(prefers-color-scheme: dark)').matches;
-  if (!reduce){
-    for (let i = 0; i < 90; i++) flakes.push({x: Math.random(), y: Math.random(), r: 1 + Math.random() * 2.6, v: .25 + Math.random() * .7, p: Math.random() * 6});
-    (function frame(t){
-      cx.clearRect(0, 0, W, H);
-      cx.fillStyle = dark() ? 'rgba(255,255,255,.8)' : 'rgba(120,160,200,.7)';
-      for (const f of flakes){
-        f.y += f.v * 0.0009; if (f.y > 1.02){ f.y = -.02; f.x = Math.random(); }
-        const x = f.x * W + Math.sin(t / 3200 + f.p) * 14;
-        cx.beginPath(); cx.arc(x, f.y * H, f.r, 0, 6.3); cx.fill();
-      }
-      const cols = ['#d6403f', '#2f9a63', '#ffd76a', '#ffffff'];
-      bits = bits.filter(b => b.y < H + 20);
-      for (const b of bits){
-        b.vy += .12; b.x += b.vx; b.y += b.vy; b.a += b.va;
-        cx.save(); cx.translate(b.x, b.y); cx.rotate(b.a); cx.fillStyle = b.c; cx.fillRect(-4, -2, 8, 4); cx.restore();
-      }
-      requestAnimationFrame(frame);
-    })(0);
-  }
-  function burst(){
-    if (reduce) return;
-    const cols = ['#d6403f', '#2f9a63', '#ffd76a', '#ffffff'];
-    for (let i = 0; i < 140; i++) bits.push({x: W / 2, y: H * .4, vx: (Math.random() - .5) * 14, vy: -Math.random() * 11, a: 0, va: (Math.random() - .5) * .4, c: cols[i % 4]});
-  }
-
-  // ---- Events ----
-  $('connectBtn').onclick = () => (ws && ws.readyState === WebSocket.OPEN) ? disconnect() : connect();
-  $('openBtn').onclick = () => {
-    if (!entriesOpen && !$('keyword').value.trim()){ setStatus('Enter an entry keyword first.', 'err'); return; }
-    entriesOpen = !entriesOpen; updateUI();
-  };
-  $('drawBtn').onclick = draw;
-  $('resetBtn').onclick = () => {
-    entrants.clear(); winners.clear(); renderList(); renderWinners();
-    $('drum').classList.remove('won'); $('arena').hidden = true; $('name').hidden = false;
-    $('name').className = 'name placeholder';
-    $('name').textContent = 'Connect, open entries, then pull a name from the stocking.';
-  };
-  ['channel','keyword'].forEach(id => $(id).addEventListener('keydown', e => { if (e.key === 'Enter') $('connectBtn').click(); }));
-  updateUI();
-})();
+$('search').addEventListener('input', render);
+buildChips(); render();
 </script>
 </body>
 </html>
