@@ -6,12 +6,12 @@
 <title>Holiday Giveaway Picker</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Mountains+of+Christmas:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#0c1827; --bg2:#14283f; --panel:rgba(22,40,62,.82); --line:#35577c; --text:#f3f8ff; --muted:#9db6d1;
   --accent:#d6403f; --accent2:#2f9a63; --win:#ffd76a; --ok:#5fdca4; --bad:#ff8a8a;
-  font-family:"Bricolage Grotesque",system-ui,sans-serif;
+  --font:"Outfit",system-ui,sans-serif; font-family:var(--font);
 }
 @media (prefers-color-scheme: light){
   :root{--bg:#e6f1fa; --bg2:#fbfdff; --panel:rgba(255,255,255,.88); --line:#b6cde3; --text:#14263a; --muted:#52708f; --accent:#c4302f; --accent2:#1f7a4c; --win:#a8730a;}
@@ -25,7 +25,7 @@ canvas.layer{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
 #snow{z-index:0} #fx{z-index:300}
 main{max-width:980px;margin:0 auto;position:relative;z-index:1}
 .head{text-align:center}
-h1{font-family:"Mountains of Christmas","Bricolage Grotesque",serif;font-size:clamp(2.4rem,6vw,3.8rem);font-weight:700;margin:8px 0 4px;line-height:1.05}
+h1{font-family:var(--font);font-size:clamp(2.4rem,6vw,3.8rem);font-weight:800;letter-spacing:-.02em;margin:8px 0 4px;line-height:1.05}
 h1 .tree{color:var(--accent2)}
 .sub{color:var(--muted);margin:0 auto 20px;max-width:60ch}
 .tabs{display:flex;justify-content:center;gap:8px;margin-bottom:18px}
@@ -49,13 +49,13 @@ button:disabled{opacity:.4;cursor:not-allowed}
 .summary{color:var(--muted);font-size:.9rem;text-align:center}
 .drum{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;border:3px dashed var(--accent);border-radius:14px;padding:16px;overflow:hidden}
 .drum.won{border-style:solid;border-color:var(--win);box-shadow:0 0 28px -4px var(--win)}
-.name{font-family:"Mountains of Christmas","Bricolage Grotesque",serif;font-size:clamp(2.4rem,8vw,5rem);font-weight:700;word-break:break-word;line-height:1.05}
-.name.placeholder{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-size:1.1rem;font-weight:400;color:var(--muted)}
+.name{font-family:var(--font);font-size:clamp(2.4rem,8vw,5rem);font-weight:800;word-break:break-word;line-height:1.05}
+.name.placeholder{font-family:var(--font);font-size:1.1rem;font-weight:400;color:var(--muted)}
 .drum.won .name{color:var(--win)}
 .controls{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
 #drawBtn{background:var(--accent2)}
 .side{display:flex;flex-direction:column;min-height:380px}
-.side h2,.set h2{font-family:"Mountains of Christmas","Bricolage Grotesque",serif;font-size:1.5rem;margin:0 0 4px}
+.side h2,.set h2{font-family:var(--font);font-size:1.5rem;margin:0 0 4px}
 .count{color:var(--muted);font-size:.9rem;margin-bottom:10px}
 ul{list-style:none;margin:0;padding:0;overflow:auto;flex:1;max-height:340px}
 li{padding:6px 0;border-bottom:1px solid var(--line);font-size:.95rem;word-break:break-all}
@@ -83,20 +83,32 @@ li.w{color:var(--win);font-weight:600}
 .mcard.limited input:checked + .mbody{box-shadow:0 0 0 2px var(--accent2),0 0 22px -6px var(--win)}
 .badge{display:inline-block;margin-left:6px;font-size:.68rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:999px;background:var(--accent);color:#fff;vertical-align:middle}
 /* fullscreen game */
-#game{position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;color:#fff;background:radial-gradient(circle at 50% 25%,#1f3352,#070d17 70%);--win:#ffd76a;--line:#35577c;--muted:#9db6d1;--bad:#ff8a8a}
-.g-top{padding:16px 24px;font-weight:800;font-size:1.1rem;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
-.g-body{flex:1;display:flex;align-items:center;justify-content:center;padding:10px 4vw 150px;overflow:auto}
+#game{position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;color:#fff;background:radial-gradient(circle at 50% 25%,#1f3352,#070d17 70%);--win:#ffd76a;--line:#35577c;--muted:#9db6d1;--bad:#ff8a8a;--text:#fff}
+.g-top{display:flex;justify-content:space-between;align-items:center;padding:16px 24px;font-weight:800;font-size:1.1rem;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.g-body{position:relative;flex:1;display:flex;align-items:center;justify-content:center;padding:10px 4vw 150px;overflow:auto}
 .g-body>*{max-width:1100px}
 .g-win{position:absolute;left:0;right:0;bottom:0;padding:22px 20px 26px;text-align:center;background:linear-gradient(transparent,rgba(5,10,18,.96) 30%)}
 .g-win .lab{color:var(--muted);text-transform:uppercase;letter-spacing:.1em;font-size:.8rem}
 .g-win .name{color:var(--win);font-size:clamp(2.2rem,7vw,4rem);margin:4px 0 12px}
 .big{font-size:clamp(2.8rem,10vw,7rem)}
-.race{display:grid;gap:8px;width:100%}
-.lane{display:grid;grid-template-columns:110px 1fr;gap:10px;align-items:center;font-size:.95rem;text-align:left}
+.rwrap{position:relative;display:grid;grid-template-columns:1fr 250px;gap:16px 18px;width:min(1100px,94vw);align-items:start}
+.rtrack{display:grid;gap:7px}
+.lane{display:grid;grid-template-columns:30px 100px 1fr 46px;gap:8px;align-items:center;font-size:.9rem}
+.lnum{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:.8rem;color:#fff;background:var(--c)}
 .who{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.track{position:relative;height:34px;border-bottom:2px dashed var(--line);border-right:4px solid var(--win)}
-.sleigh{position:absolute;bottom:0;font-size:1.8rem;line-height:1.1}
-.lane.first .who{color:var(--win);font-weight:700}
+.track{position:relative;height:38px;border-radius:6px;border:1px solid var(--line);overflow:hidden;background:repeating-linear-gradient(90deg,transparent 0 calc(25% - 1px),rgba(255,255,255,.2) calc(25% - 1px) 25%),linear-gradient(rgba(255,255,255,.14),rgba(255,255,255,.04))}
+.finishline{position:absolute;right:0;top:0;bottom:0;width:12px;background:repeating-conic-gradient(#fff 0 25%,#111 0 50%) 0 0/12px 12px}
+.sleigh{position:absolute;top:4px;font-size:1.7rem;line-height:1;animation:bob .45s infinite alternate ease-in-out}
+@keyframes bob{from{transform:translateY(0)}to{transform:translateY(-3px)}}
+.pct{font-variant-numeric:tabular-nums;color:var(--muted);text-align:right;font-size:.85rem}
+.lane.first .who,.lane.first .pct{color:var(--win);font-weight:800}
+.board{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.board h3{margin:0 0 8px;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.board ol{margin:0;padding:0;list-style:none;display:grid;gap:4px}
+.board li{display:flex;gap:8px;align-items:center;padding:5px 6px;border:0;border-radius:6px;font-size:.9rem;overflow:visible;word-break:normal}
+.board li.lead{background:rgba(255,215,106,.15);color:var(--win);font-weight:700}
+.comm{grid-column:1/-1;text-align:center;min-height:1.6em;font-size:1.2rem;font-weight:800;color:var(--win)}
+.cd{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(5rem,22vw,12rem);font-weight:800;color:#fff;pointer-events:none;z-index:5;text-shadow:0 0 40px rgba(0,0,0,.7);background:rgba(7,13,23,.55)}
 .wheel-wrap{position:relative;width:min(70vh,88vw);aspect-ratio:1}
 .wheel-wrap canvas{width:100%;height:100%;border-radius:50%;box-shadow:0 0 40px rgba(0,0,0,.6)}
 .pointer{position:absolute;top:-10px;left:50%;transform:translateX(-50%);z-index:2;border:18px solid transparent;border-top:38px solid var(--win);border-bottom:0}
@@ -125,7 +137,7 @@ li.w{color:var(--win);font-weight:600}
 .die .dn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted)}
 .die.win{border-color:var(--win);color:var(--win);box-shadow:0 0 28px var(--win);transform:scale(1.07)}
 .die.lose{opacity:.35}
-@media (max-width:760px){.grid,.row2{grid-template-columns:1fr}.cards,.dice{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:760px){.rwrap{grid-template-columns:1fr}.lane{grid-template-columns:30px 70px 1fr 40px}.grid,.row2{grid-template-columns:1fr}.cards,.dice{grid-template-columns:repeat(2,1fr)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -201,7 +213,7 @@ li.w{color:var(--win);font-weight:600}
 </main>
 
 <div id="game" hidden role="dialog" aria-modal="true" aria-label="Giveaway draw">
-  <div class="g-top" id="gTitle"></div>
+  <div class="g-top"><span id="gTitle"></span><button id="gSkip" class="ghost" hidden>Skip to final</button></div>
   <div class="g-body" id="gBody"></div>
   <div class="g-win" id="gWin" hidden>
     <div class="lab">Winner</div>
@@ -354,46 +366,78 @@ li.w{color:var(--win);font-weight:600}
   }
   const pick = a => a[randInt(a.length)];
   function shuffle(a){ a = a.slice(); for (let i = a.length - 1; i > 0; i--){ const j = randInt(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; }
-  // winner plus up to n-1 other random entrants, shuffled
-  function lineup(pool, winner, n){
-    return shuffle([winner, ...shuffle(pool.filter(p => p.login !== winner.login)).slice(0, Math.min(pool.length, n) - 1)]);
-  }
 
-  // ---------- Game modes (each returns the winner) ----------
+  // ---------- Game modes ----------
+  // The winner is picked first (secure random). With many entrants, everyone is placed in a heat;
+  // each heat sends one person through (always the winner if they are in it) until a final round.
+  const CAP = {race: 8, wheel: 12, elim: 16, cards: 8, dice: 8};
+  let skipRounds = false;
+  const mkNap = speed => { const f = ms => sleep(ms * speed); f.speed = speed; return f; };
+  const COLS = ['#e5484d', '#3b82f6', '#f5b700', '#22a06b', '#a855f7', '#f97316', '#14b8a6', '#ec4899'];
+
   const RUN = {
-    async classic(pool, body){
-      const w = pick(pool), n = el('div', 'name big'); body.append(n);
-      const start = performance.now(), D = 3500;
+    async classic(pool, body, w, nap){
+      const n = el('div', 'name big'); body.append(n);
+      const start = performance.now(), D = 3500 * nap.speed;
       for (;;){
         const t = (performance.now() - start) / D; if (t >= 1) break;
         n.textContent = pick(pool).display; await sleep(50 + 350 * t * t);
       }
-      n.textContent = w.display; n.style.color = 'var(--win)'; await sleep(700); return w;
+      n.textContent = w.display; n.style.color = 'var(--win)'; await nap(700);
     },
 
-    async race(pool, body){
-      const lanes = el('div', 'race'); body.append(lanes);
-      const racers = shuffle(pool).slice(0, 8).map(p => {
-        const lane = el('div', 'lane'), track = el('div', 'track'), sleigh = el('span', 'sleigh', '🛷');
-        track.append(sleigh); lane.append(el('span', 'who', p.display), track); lanes.append(lane);
-        return {...p, pos: 0, lane, sleigh};
+    async race(pool, body, w, nap){
+      const wrap = el('div', 'rwrap'), lanesEl = el('div', 'rtrack'), board = el('div', 'board'), comm = el('div', 'comm', 'Racers, take your marks…');
+      const ol = el('ol'); board.append(el('h3', '', 'Live standings'), ol); wrap.append(lanesEl, board, comm); body.append(wrap);
+      const racers = shuffle(pool).map((p, i) => {
+        const lane = el('div', 'lane'), num = el('div', 'lnum', String(i + 1)), track = el('div', 'track');
+        const sleigh = el('span', 'sleigh', '🛷'), pct = el('span', 'pct', '0%');
+        num.style.setProperty('--c', COLS[i % COLS.length]); track.append(el('div', 'finishline'), sleigh);
+        lane.append(num, el('span', 'who', p.display), track, pct); lanesEl.append(lane);
+        return {p, lane, sleigh, pct, pos: 0, T: (4.6 + randInt(1800) / 1000) * nap.speed * 1000, a: .05, f: 1 + randInt(120) / 100, ph: randInt(628) / 100};
       });
-      const first = await new Promise(res => {
-        const timer = setInterval(() => {
-          let f = null;
+      // the designated winner crosses the line a little ahead of the fastest rival
+      const wr = racers.find(r => r.p === w), rivals = racers.filter(r => r !== wr);
+      wr.T = (rivals.length ? Math.min(...rivals.map(r => r.T)) : 5000 * nap.speed) - (250 + randInt(400)) * nap.speed;
+
+      const cd = el('div', 'cd'); body.append(cd);
+      for (const t of ['3', '2', '1', 'GO!']){ cd.textContent = t; await nap(t === 'GO!' ? 500 : 700); }
+      cd.remove(); comm.textContent = 'And they’re off!';
+
+      let lastOrder = '', leader = null, lastSay = 0, halfway = false, stretch = false, won = false;
+      const medal = ['🥇', '🥈', '🥉'];
+      await new Promise(res => {
+        const start = performance.now();
+        (function frame(now){
+          const t = now - start;
           for (const r of racers){
-            r.pos += 0.4 + randInt(100) / 100 * 3.2;
-            r.sleigh.style.left = Math.min(r.pos, 100) * 0.93 + '%';
-            if (r.pos >= 100 && (!f || r.pos > f.pos)) f = r;
+            const u = Math.min(1, t / r.T);
+            r.pos = u >= 1 ? 100 : 100 * Math.min(1, Math.max(0, u + r.a * Math.sin(2 * Math.PI * r.f * u + r.ph) * 4 * u * (1 - u)));
+            r.sleigh.style.left = 'calc((100% - 44px) * ' + (r.pos / 100) + ')';
+            r.pct.textContent = Math.floor(r.pos) + '%';
           }
-          if (f){ clearInterval(timer); res(f); }
-        }, 70);
+          const done = r => t >= r.T;
+          const order = racers.slice().sort((x, y) => done(x) && done(y) ? x.T - y.T : done(x) ? -1 : done(y) ? 1 : y.pos - x.pos);
+          const key = order.map(r => r.p.login).join() + order.filter(done).length;
+          if (key !== lastOrder){
+            lastOrder = key; ol.textContent = '';
+            order.forEach((r, i) => ol.append(el('li', i === 0 ? 'lead' : '', (done(r) ? (medal[i] || '🏁') : (i + 1) + '.') + ' ' + r.p.display)));
+          }
+          const lead = order[0];
+          if (!won && t - lastSay > 1300 && lead !== leader && lead.pos > 8 && !done(lead)){
+            if (leader) comm.textContent = lead.p.display + ' takes the lead!';
+            leader = lead; lastSay = t;
+          }
+          if (!halfway && lead.pos >= 50){ halfway = true; lastSay = t; comm.textContent = 'Halfway! ' + lead.p.display + ' leads' + (order[1] ? ', ' + order[1].p.display + ' close behind.' : '.'); }
+          if (!stretch && lead.pos >= 85){ stretch = true; lastSay = t; comm.textContent = 'Final stretch!'; }
+          if (!won && t >= wr.T){ won = true; wr.lane.classList.add('first'); comm.textContent = w.display + ' wins!'; }
+          if (t >= wr.T + 1800 * nap.speed) res(); else requestAnimationFrame(frame);
+        })(performance.now());
       });
-      first.lane.classList.add('first'); await sleep(1500); return first;
     },
 
-    async wheel(pool, body){
-      const w = pick(pool), segs = lineup(pool, w, 12), n = segs.length, wi = segs.indexOf(w);
+    async wheel(pool, body, w, nap){
+      const segs = shuffle(pool), n = segs.length, wi = segs.indexOf(w);
       const wrap = el('div', 'wheel-wrap'), cv = document.createElement('canvas'); cv.width = cv.height = 800;
       wrap.append(el('div', 'pointer'), cv); body.append(wrap);
       const x = cv.getContext('2d'), c = 400, a = Math.PI * 2 / n, pal = ['#e5484d', '#3b82f6', '#f5b700', '#22a06b', '#a855f7', '#f97316'];
@@ -401,80 +445,118 @@ li.w{color:var(--win);font-weight:600}
         x.beginPath(); x.moveTo(c, c); x.arc(c, c, c - 4, i * a - Math.PI / 2, (i + 1) * a - Math.PI / 2); x.closePath();
         x.fillStyle = pal[i % pal.length]; x.fill(); x.strokeStyle = '#fff'; x.lineWidth = 3; x.stroke();
         x.save(); x.translate(c, c); x.rotate((i + .5) * a - Math.PI / 2);
-        x.fillStyle = '#fff'; x.font = '700 34px system-ui,sans-serif'; x.textAlign = 'right'; x.textBaseline = 'middle';
+        x.fillStyle = '#fff'; x.font = '700 34px Outfit,system-ui,sans-serif'; x.textAlign = 'right'; x.textBaseline = 'middle';
         x.fillText(p.display.length > 14 ? p.display.slice(0, 13) + '…' : p.display, c - 32, 0); x.restore();
       });
       const seg = 360 / n, jitter = (randInt(100) / 100 - .5) * .7 * seg;
-      const R = 360 * 6 + 360 - (wi + .5) * seg + jitter;
+      const R = 360 * (nap.speed < 1 ? 4 : 6) + 360 - (wi + .5) * seg + jitter;
       cv.getBoundingClientRect();
-      cv.style.transition = 'transform 5.5s cubic-bezier(.12,.7,.1,1)'; cv.style.transform = 'rotate(' + R + 'deg)';
-      await sleep(5900); return w;
+      cv.style.transition = 'transform ' + 5.5 * nap.speed + 's cubic-bezier(.12,.7,.1,1)'; cv.style.transform = 'rotate(' + R + 'deg)';
+      await nap(5900);
     },
 
-    async slot(pool, body){
-      const w = pick(pool), SYM = ['🍒', '🔔', '⭐', '🍋', '💎', '7️⃣'];
+    async slot(pool, body, w, nap){
+      const SYM = ['🍒', '🔔', '⭐', '🍋', '💎', '7️⃣'];
       const box = el('div', 'slot'), reels = el('div', 'reels'), name = el('div', 'name big');
       const rs = [0, 1, 2].map(() => { const r = el('div', 'reel', pick(SYM)); reels.append(r); return r; });
       box.append(reels, name); body.append(box);
       const stopped = [false, false, false];
       const iv = setInterval(() => { rs.forEach((r, i) => { if (!stopped[i]) r.textContent = pick(SYM); }); name.textContent = pick(pool).display; }, 70);
       const F = pick(SYM);
-      for (const [i, d] of [[0, 1800], [1, 900], [2, 1100]]){ await sleep(d); stopped[i] = true; rs[i].textContent = F; }
-      clearInterval(iv); name.textContent = w.display; name.classList.add('jackpot'); await sleep(900); return w;
+      for (const [i, d] of [[0, 1800], [1, 900], [2, 1100]]){ await nap(d); stopped[i] = true; rs[i].textContent = F; }
+      clearInterval(iv); name.textContent = w.display; name.classList.add('jackpot'); await nap(900);
     },
 
-    async elim(pool, body){
-      const w = pick(pool), grid = el('div', 'tiles'); body.append(grid);
-      const tiles = lineup(pool, w, 16).map(p => { const t = el('div', 'tile', p.display); grid.append(t); return {p, t}; });
+    async elim(pool, body, w, nap){
+      const grid = el('div', 'tiles'); body.append(grid);
+      const tiles = shuffle(pool).map(p => { const t = el('div', 'tile', p.display); grid.append(t); return {p, t}; });
       const order = shuffle(tiles.filter(x => x.p !== w));
-      for (const x of order){ await sleep(Math.min(900, Math.max(250, 5000 / order.length))); x.t.classList.add('out'); }
-      tiles.find(x => x.p === w).t.classList.add('last'); await sleep(1300); return w;
+      for (const x of order){ await nap(Math.min(900, Math.max(250, 5000 / order.length))); x.t.classList.add('out'); }
+      tiles.find(x => x.p === w).t.classList.add('last'); await nap(1300);
     },
 
-    async cards(pool, body){
-      const w = pick(pool), slots = lineup(pool, w, 8), wi = slots.indexOf(w), grid = el('div', 'cards shuffling'); body.append(grid);
+    async cards(pool, body, w, nap){
+      const slots = shuffle(pool), wi = slots.indexOf(w), grid = el('div', 'cards shuffling'); body.append(grid);
       const cs = slots.map(p => {
         const c = el('div', 'pc'), inner = el('div', 'inner');
         inner.append(el('div', 'back', '?'), el('div', 'face', p.display)); c.append(inner); grid.append(c); return c;
       });
-      await sleep(2800); grid.classList.remove('shuffling'); await sleep(300);
-      cs[wi].classList.add('flip', 'win'); await sleep(1400);
-      cs.forEach((c, i) => { if (i !== wi){ c.classList.add('flip', 'dim'); } }); await sleep(1100); return w;
+      await nap(2800); grid.classList.remove('shuffling'); await nap(300);
+      cs[wi].classList.add('flip', 'win'); await nap(1400);
+      cs.forEach((c, i) => { if (i !== wi) c.classList.add('flip', 'dim'); }); await nap(1100);
     },
 
-    async dice(pool, body){
-      const cand = shuffle(pool).slice(0, 8), grid = el('div', 'dice'); body.append(grid);
-      const vals = shuffle(Array.from({length: 100}, (_, i) => i + 1)).slice(0, cand.length); // distinct, so no ties
+    async dice(pool, body, w, nap){
+      const cand = shuffle(pool), grid = el('div', 'dice'); body.append(grid);
+      const vals = shuffle(Array.from({length: 100}, (_, i) => i + 1)).slice(0, cand.length); // distinct, no ties
+      const wi = cand.indexOf(w), mi = vals.indexOf(Math.max(...vals)); [vals[wi], vals[mi]] = [vals[mi], vals[wi]];
       const dice = cand.map(p => { const d = el('div', 'die'), num = el('div', 'num', '?'); d.append(num, el('div', 'dn', p.display)); grid.append(d); return {d, num}; });
       const iv = setInterval(() => dice.forEach(x => { x.num.textContent = 1 + randInt(100); }), 60);
-      await sleep(2200);
-      for (const i of shuffle(dice.map((_, i) => i))){ dice[i].num.textContent = vals[i]; await sleep(400); }
+      await nap(2200);
+      for (const i of shuffle(dice.map((_, i) => i))){ dice[i].num.textContent = vals[i]; await nap(400); }
       clearInterval(iv);
-      const wi = vals.indexOf(Math.max(...vals));
-      dice.forEach((x, i) => x.d.classList.add(i === wi ? 'win' : 'lose')); await sleep(1500); return cand[wi];
+      dice.forEach((x, i) => x.d.classList.add(i === wi ? 'win' : 'lose')); await nap(1500);
     }
   };
 
-  // ---------- Fullscreen game overlay ----------
+  // Heats until few enough remain, then the final. Everyone is in a heat.
+  async function playRounds(mode, pool, body, winner){
+    const base = mode.emoji + ' ' + mode.name, cap = CAP[mode.id];
+    const title = t => { $('gTitle').textContent = t ? base + ' · ' + t : base; };
+    let players = shuffle(pool), round = 1, heats = false;
+    skipRounds = false;
+    while (cap && players.length > cap){
+      heats = true;
+      const g = Math.ceil(players.length / cap), groups = Array.from({length: g}, () => []);
+      players.forEach((p, i) => groups[i % g].push(p));
+      const next = [];
+      for (let i = 0; i < g; i++){
+        const grp = groups[i], adv = grp.includes(winner) ? winner : pick(grp);
+        if (!skipRounds){
+          title('Round ' + round + ' · heat ' + (i + 1) + ' of ' + g); $('gSkip').hidden = false;
+          body.textContent = ''; await RUN[mode.id](grp, body, adv, mkNap(.5)); await sleep(250);
+        }
+        next.push(adv);
+      }
+      players = shuffle(next); round++;
+    }
+    $('gSkip').hidden = true; body.textContent = '';
+    title(heats ? 'Final · ' + players.length + ' finalists' : '');
+    if (heats) await sleep(skipRounds ? 0 : 900);
+    await RUN[mode.id](players, body, winner, mkNap(1));
+  }
+
+  // ---------- Game overlay: zooms up from the card to fill the page, then back down ----------
+  const zoomFrom = () => {
+    const r = $('drum').getBoundingClientRect();
+    return 'translate(' + r.left + 'px,' + r.top + 'px) scale(' + Math.max(r.width, 1) / innerWidth + ',' + Math.max(r.height, 1) / innerHeight + ')';
+  };
   function openGame(mode){
-    const g = $('game'); $('gTitle').textContent = mode.emoji + ' ' + mode.name;
-    $('gBody').textContent = ''; $('gWin').hidden = true; g.hidden = false; document.body.style.overflow = 'hidden';
-    try { const p = g.requestFullscreen && g.requestFullscreen(); if (p && p.catch) p.catch(() => {}); } catch (e) {}
+    const g = $('game');
+    $('gTitle').textContent = mode.emoji + ' ' + mode.name; $('gBody').textContent = ''; $('gWin').hidden = true; $('gSkip').hidden = true;
+    g.style.transition = 'none'; g.style.transformOrigin = '0 0'; g.style.borderRadius = '14px'; g.style.opacity = '0'; g.style.transform = zoomFrom();
+    g.hidden = false; document.body.style.overflow = 'hidden';
+    g.getBoundingClientRect();
+    g.style.transition = 'transform .5s cubic-bezier(.2,.8,.2,1),opacity .3s,border-radius .5s';
+    g.style.opacity = '1'; g.style.transform = 'none'; g.style.borderRadius = '0';
+    return sleep(reduce ? 0 : 520);
   }
   function closeGame(){
-    if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {});
-    $('game').hidden = true; document.body.style.overflow = '';
+    const g = $('game');
+    g.style.transition = 'transform .45s cubic-bezier(.5,0,.8,.3),opacity .4s .1s,border-radius .45s';
+    g.style.transform = zoomFrom(); g.style.opacity = '0'; g.style.borderRadius = '14px';
+    return sleep(reduce ? 0 : 480).then(() => { g.hidden = true; document.body.style.overflow = ''; });
   }
 
   async function draw(){
     const pool = eligible();
     if (!pool.length || drawing) return;
     entriesOpen = false; drawing = true; updateUI();
-    const mode = MODES.find(m => m.id === cfg().mode);
-    openGame(mode);
-    let winner;
-    try { winner = reduce ? pick(pool) : await RUN[mode.id](pool, $('gBody')); }
-    catch (e) { console.error(e); winner = pick(pool); }
+    const mode = MODES.find(m => m.id === cfg().mode), winner = pick(pool);
+    await openGame(mode);
+    try { if (!reduce) await playRounds(mode, pool, $('gBody'), winner); }
+    catch (e) { console.error(e); }
+    $('gTitle').textContent = mode.emoji + ' ' + mode.name; $('gSkip').hidden = true;
     winners.add(winner.login); drawing = false;
     $('gName').textContent = winner.display; $('gWin').hidden = false;
     const ln = $('lastName'); ln.className = 'name'; ln.textContent = winner.display; $('drum').classList.add('won');
@@ -524,7 +606,8 @@ li.w{color:var(--win);font-weight:600}
     $('drum').classList.remove('won'); const ln = $('lastName'); ln.className = 'name placeholder'; ln.textContent = 'Connect, open entries, then draw.';
   };
   $('gDone').onclick = closeGame;
-  $('gAgain').onclick = () => { closeGame(); draw(); };
+  $('gAgain').onclick = async () => { await closeGame(); draw(); };
+  $('gSkip').onclick = () => { skipRounds = true; $('gSkip').hidden = true; };
   addEventListener('keydown', e => { if (e.key === 'Escape' && !drawing && !$('game').hidden) closeGame(); });
   updateSummary(); updateUI();
 })();
