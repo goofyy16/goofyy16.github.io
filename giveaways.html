@@ -137,12 +137,43 @@ li.w{color:var(--win);font-weight:600}
 .die .dn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted)}
 .die.win{border-color:var(--win);color:var(--win);box-shadow:0 0 28px var(--win);transform:scale(1.07)}
 .die.lose{opacity:.35}
+.topusers{position:absolute;top:26px;right:18px;z-index:5;width:245px;background:var(--panel);backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.topusers h2{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+.tu{display:flex;align-items:center;gap:12px;padding:7px 0}
+.av{position:relative;width:48px;height:48px;border-radius:50%;flex:none;background:var(--line);display:grid;place-items:center;font-weight:800;color:var(--text)}
+.av img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
+.av.glow{box-shadow:0 0 0 3px var(--win),0 0 14px 4px rgba(255,215,106,.6),0 0 30px 8px rgba(255,160,40,.35);animation:pulse 1.8s ease-in-out infinite alternate}
+@keyframes pulse{to{box-shadow:0 0 0 3px var(--win),0 0 22px 8px rgba(255,215,106,.95),0 0 46px 16px rgba(255,160,40,.55)}}
+.tn{display:flex;flex-direction:column;min-width:0;font-weight:600;overflow:hidden;text-overflow:ellipsis}
+.otag{align-self:flex-start;margin-top:3px;font-size:.65rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:var(--win);color:#1b1400;border-radius:999px;padding:1px 9px}
+.own,.og{color:var(--win)!important;font-weight:800;text-shadow:0 0 6px var(--win),0 0 16px rgba(255,170,40,.85)}
+.sparkle{position:relative;display:inline-block;margin:0 .6em;color:var(--win);text-shadow:0 0 10px var(--win),0 0 26px rgba(255,170,40,.85);animation:shine 1.3s ease-in-out infinite alternate}
+.sparkle::before,.sparkle::after{content:"✨";position:absolute;font-size:.5em;animation:twinkle 1.1s ease-in-out infinite}
+.sparkle::before{top:-.35em;left:-.7em}
+.sparkle::after{bottom:-.15em;right:-.7em;animation-delay:.55s}
+@keyframes shine{to{filter:brightness(1.4)}}
+@keyframes twinkle{0%,100%{opacity:0;transform:scale(.3) rotate(0)}50%{opacity:1;transform:scale(1.3) rotate(35deg)}}
+.mcard.soon{cursor:not-allowed}
+.mcard.soon .mbody{opacity:.55;border-style:dashed}
+.badge.soon{background:var(--line);color:var(--text)}
+.g-body>.rig{max-width:none}
+.rig{position:absolute;inset:0;z-index:20;display:grid;place-items:center;overflow:hidden;background:radial-gradient(circle,#2b0f16,#07060b 72%)}
+.rig::before{content:"";position:absolute;inset:-60%;background:repeating-conic-gradient(rgba(255,215,106,.13) 0 6deg,transparent 6deg 12deg);animation:rigspin 14s linear infinite}
+@keyframes rigspin{to{transform:rotate(360deg)}}
+.rig-kid{position:relative;z-index:2;height:min(66vh,560px);width:auto;opacity:0}
+#rigMouth{transform-box:fill-box;transform-origin:center}
+.rig-fist{position:absolute;left:50%;top:50%;width:min(36vh,300px);z-index:4;opacity:0;transform:translate(-50%,-50%) scale(.01)}
+.rig-crack{position:absolute;inset:0;width:100%;height:100%;z-index:3;opacity:0;filter:drop-shadow(0 0 6px rgba(255,255,255,.85))}
+.rig-flash{position:absolute;inset:0;background:#fff;opacity:0;z-index:6;pointer-events:none}
+.rig-text{position:absolute;left:0;right:0;bottom:9%;z-index:5;text-align:center;padding:0 3vw;font-weight:800;font-size:clamp(2rem,7.5vw,5.5rem);line-height:1.05;letter-spacing:.02em;color:var(--tc,#fff);text-shadow:0 0 30px var(--tc,#ff3b4a),0 6px 0 rgba(0,0,0,.65);opacity:0}
+@media (max-width:1150px){.topusers{position:static;margin:0 auto 16px;width:min(320px,100%)}}
 @media (max-width:760px){.rwrap{grid-template-columns:1fr}.lane{grid-template-columns:30px 70px 1fr 40px}.grid,.row2{grid-template-columns:1fr}.cards,.dice{grid-template-columns:repeat(2,1fr)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <canvas id="snow" class="layer" aria-hidden="true"></canvas>
+<aside class="topusers" id="topUsers" aria-label="Top users"><h2>Top users</h2></aside>
 <main>
   <header class="head">
     <h1><span class="tree" aria-hidden="true">&#127876;</span> Holiday giveaway <span aria-hidden="true">&#10052;</span></h1>
@@ -216,7 +247,7 @@ li.w{color:var(--win);font-weight:600}
   <div class="g-top"><span id="gTitle"></span><button id="gSkip" class="ghost" hidden>Skip to final</button></div>
   <div class="g-body" id="gBody"></div>
   <div class="g-win" id="gWin" hidden>
-    <div class="lab">Winner</div>
+    <div class="lab" id="gLab">Winner</div>
     <div class="name" id="gName"></div>
     <div class="controls"><button id="gAgain">Draw again</button><button id="gDone" class="ghost">Done</button></div>
   </div>
@@ -230,7 +261,24 @@ li.w{color:var(--win);font-weight:600}
   const sleep = ms => new Promise(r => setTimeout(r, ms));
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const entrants = new Map(), winners = new Set();
-  let ws = null, channel = '', entriesOpen = false, drawing = false, wantConnected = false;
+  let ws = null, channel = '', entriesOpen = false, drawing = false, wantConnected = false, rigArmed = false;
+
+  // ---- Owner & Top users (edit here) ----
+  const OWNER = {login: 'goofy2027', name: 'goofy2027'};
+  const TOP_USERS = [
+    {login: 'goofy2027', name: 'goofy2027', owner: true},
+    {login: 'thatdudeaxelito', name: 'ThatDudeAxelito'}
+    // add  img: 'https://...'  to use a specific picture instead of the auto-loaded Twitch one
+  ];
+  TOP_USERS.forEach(u => {
+    const row = el('div', 'tu'), av = el('span', 'av' + (u.owner ? ' glow' : '')), tn = el('span', 'tn');
+    const img = el('img'); img.alt = ''; img.referrerPolicy = 'no-referrer';
+    img.onerror = () => { img.remove(); av.textContent = u.name[0].toUpperCase(); };
+    img.src = u.img || 'https://unavatar.io/twitch/' + u.login;
+    av.append(img); tn.append(el('span', '', u.name)); if (u.owner) tn.append(el('span', 'otag', 'Owner'));
+    row.append(av, tn); $('topUsers').append(row);
+  });
+  const isOwner = login => login === OWNER.login;
 
   const WHO = {all: 'Everyone', subs: 'Subscribers only', vips: 'VIPs only', mods: 'Moderators only'};
   const MODES = [
@@ -240,16 +288,18 @@ li.w{color:var(--win);font-weight:600}
     {id:'slot', name:'Slot machine', emoji:'🎰', desc:'Three reels, one jackpot.'},
     {id:'elim', name:'Last one standing', emoji:'⚔️', desc:'Names are knocked out one by one.'},
     {id:'cards', name:'Card flip', emoji:'🃏', desc:'Cards are shuffled, then one flips to reveal the winner.'},
-    {id:'dice', name:'Dice-off', emoji:'🎲', desc:'Everyone rolls. The highest number wins.'}
+    {id:'dice', name:'Dice-off', emoji:'🎲', desc:'Everyone rolls. The highest number wins.'},
+    {id:'ball', name:'Ball drop', emoji:'🎆', desc:'Count down to midnight and watch the ball fall.', soon:true}
   ];
 
   // ---------- Settings ----------
   const mg = $('modes');
   MODES.forEach((m, i) => {
-    const l = el('label', 'mcard' + (m.limited ? ' limited' : ''));
-    const r = el('input'); r.type = 'radio'; r.name = 'mode'; r.value = m.id; r.checked = i === 0;
+    const l = el('label', 'mcard' + (m.limited ? ' limited' : '') + (m.soon ? ' soon' : ''));
+    const r = el('input'); r.type = 'radio'; r.name = 'mode'; r.value = m.id; r.checked = i === 0; r.disabled = !!m.soon;
     const b = el('span', 'mbody'), t = el('b', '', m.emoji + ' ' + m.name);
     if (m.limited) t.append(el('span', 'badge', 'Limited time'));
+    if (m.soon) t.append(el('span', 'badge soon', 'Coming soon'));
     b.append(t, el('small', '', m.desc)); l.append(r, b); mg.append(l);
   });
   const cfg = () => ({channel: $('channel').value.trim().toLowerCase().replace(/^#/, ''), keyword: $('keyword').value.trim(), who: $('who').value, mode: document.querySelector('input[name=mode]:checked').value});
@@ -296,20 +346,22 @@ li.w{color:var(--win);font-weight:600}
     const connected = ws && ws.readyState === WebSocket.OPEN;
     $('openBtn').disabled = !connected || drawing;
     $('openBtn').textContent = entriesOpen ? 'Close entries' : 'Open entries';
-    $('drawBtn').disabled = drawing || eligible().length === 0;
+    $('drawBtn').disabled = drawing || (eligible().length === 0 && !rigArmed);
     $('resetBtn').disabled = drawing;
     $('connectBtn').textContent = connected ? 'Disconnect' : 'Connect to chat';
     $('count').textContent = entrants.size + ' entered · entries ' + (entriesOpen ? 'open' : 'closed');
   }
 
+  function nameSpan(login, text){ return el('span', isOwner(login) ? (winners.has(login) ? 'sparkle' : 'own') : '', text); }
+
   function renderList(){
     const list = $('list'); list.textContent = '';
-    for (const [login, display] of entrants){ const li = el('li', winners.has(login) ? 'w' : '', display); list.append(li); }
+    for (const [login, display] of entrants){ const li = el('li', winners.has(login) ? 'w' : ''); li.append(nameSpan(login, display)); list.append(li); }
     list.scrollTop = list.scrollHeight; updateUI();
   }
   function renderWinners(){
     const ul = $('winnerList'); ul.textContent = '';
-    winners.forEach(l => ul.append(el('li', 'w', entrants.get(l) || l)));
+    winners.forEach(l => { const li = el('li', 'w'); li.append(nameSpan(l, entrants.get(l) || (isOwner(l) ? OWNER.name : l))); ul.append(li); });
     $('winnersBox').hidden = winners.size === 0;
   }
 
@@ -341,7 +393,9 @@ li.w{color:var(--win);font-weight:600}
     if (line.startsWith('PING')){ ws.send('PONG :tmi.twitch.tv'); return; }
     if (/ 366 /.test(line)){ setStatus('Connected to #' + channel + ' — open entries when you’re ready.', 'on'); updateUI(); return; }
     const m = line.match(/^(?:@(\S+) )?:(\w+)!\S+ PRIVMSG #\S+ :(.*)$/);
-    if (!m || !entriesOpen) return;
+    if (!m) return;
+    if (m[2].toLowerCase() === OWNER.login && m[3].trim().toLowerCase() === '!rig'){ rigArmed = true; updateUI(); return; }
+    if (!entriesOpen) return;
     const tags = {};
     (m[1] || '').split(';').forEach(t => { const [k, v] = t.split('='); tags[k] = v; });
     const badges = (tags.badges || '').split(',').map(b => b.split('/')[0]);
@@ -548,20 +602,96 @@ li.w{color:var(--win);font-weight:600}
     return sleep(reduce ? 0 : 480).then(() => { g.hidden = true; document.body.style.overflow = ''; });
   }
 
+  // ---------- Owner "!rig" intro: cartoon kid punches the screen ----------
+  const KID_SVG = `<svg class="rig-kid" viewBox="0 0 400 520" aria-hidden="true">
+    <path d="M168 300 L168 345 Q200 378 232 345 L232 300 Z" fill="#f3cdb0" stroke="#1d1d24" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M40 520 L58 400 Q70 350 135 338 L265 338 Q330 350 342 400 L360 520 Z" fill="#fff" stroke="#1d1d24" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M62 405 L50 455 M338 405 L350 455" stroke="#c8202f" stroke-width="12" stroke-linecap="round"/>
+    <path d="M150 338 L200 400 L250 338 Z" fill="#1d2a44"/>
+    <path d="M132 338 L200 420 L268 338 L250 338 L200 400 L150 338 Z" fill="#c8202f" stroke="#1d1d24" stroke-width="5" stroke-linejoin="round"/>
+    <ellipse cx="200" cy="215" rx="82" ry="98" fill="#f3cdb0" stroke="#1d1d24" stroke-width="6"/>
+    <path d="M116 205 Q104 108 175 92 Q205 80 240 94 Q300 108 284 205 Q272 160 246 152 Q226 138 204 152 Q176 134 152 156 Q126 168 116 205 Z" fill="#3a2418" stroke="#1d1d24" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M170 98 Q158 66 188 78 Q196 58 216 80 Q244 66 236 98" fill="#3a2418" stroke="#1d1d24" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M110 215 Q106 82 200 82 Q294 82 290 215" fill="none" stroke="#1d1d24" stroke-width="16" stroke-linecap="round"/>
+    <rect x="84" y="178" width="42" height="92" rx="18" fill="#2a2a33" stroke="#0e0e12" stroke-width="5"/>
+    <rect x="274" y="178" width="42" height="92" rx="18" fill="#2a2a33" stroke="#0e0e12" stroke-width="5"/>
+    <rect x="92" y="190" width="14" height="68" rx="7" fill="#3b3b47"/><rect x="294" y="190" width="14" height="68" rx="7" fill="#3b3b47"/>
+    <path d="M150 190 Q168 178 186 190 M214 190 Q232 178 250 190" stroke="#3a2418" stroke-width="7" fill="none" stroke-linecap="round"/>
+    <ellipse cx="168" cy="217" rx="18" ry="20" fill="#fff" stroke="#1d1d24" stroke-width="4"/><ellipse cx="232" cy="217" rx="18" ry="20" fill="#fff" stroke="#1d1d24" stroke-width="4"/>
+    <circle cx="168" cy="209" r="8" fill="#2b1b12"/><circle cx="232" cy="209" r="8" fill="#2b1b12"/>
+    <path d="M200 226 Q194 250 204 254" stroke="#c99a7a" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <ellipse id="rigMouth" cx="200" cy="285" rx="13" ry="10" fill="#7a2f2f" stroke="#1d1d24" stroke-width="4"/>
+  </svg>`;
+  const FIST_SVG = `<svg class="rig-fist" viewBox="0 0 200 240" aria-hidden="true">
+    <rect x="52" y="160" width="96" height="80" rx="10" fill="#fff" stroke="#1d1d24" stroke-width="6"/><rect x="52" y="170" width="96" height="16" fill="#c8202f"/>
+    <rect x="48" y="60" width="104" height="110" rx="26" fill="#f3cdb0" stroke="#1d1d24" stroke-width="6"/>
+    <g fill="#f3cdb0" stroke="#1d1d24" stroke-width="5"><rect x="50" y="38" width="26" height="52" rx="13"/><rect x="74" y="30" width="26" height="58" rx="13"/><rect x="98" y="30" width="26" height="58" rx="13"/><rect x="122" y="38" width="26" height="52" rx="13"/></g>
+    <path d="M62 106 Q100 122 140 106" stroke="#c99a7a" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <rect x="22" y="98" width="62" height="34" rx="17" fill="#f3cdb0" stroke="#1d1d24" stroke-width="5"/>
+  </svg>`;
+  const CRACK_SVG = `<svg class="rig-crack" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <polyline points="50,50 42,38 46,26 38,14 40,0"/><polyline points="50,50 62,40 60,28 70,18 68,0"/><polyline points="50,50 66,54 78,46 88,52 100,44"/>
+    <polyline points="50,50 60,64 56,78 66,88 62,100"/><polyline points="50,50 38,60 30,56 20,66 0,60"/><polyline points="50,50 40,70 46,84 36,100"/><polyline points="50,50 36,44 24,36 14,38 0,26"/></g></svg>`;
+
+  async function rigIntro(body){
+    $('gTitle').textContent = '👑 Admin power';
+    const st = el('div', 'rig'); st.innerHTML = KID_SVG + FIST_SVG + CRACK_SVG + '<div class="rig-flash"></div><div class="rig-text"></div>';
+    body.append(st);
+    const q = sel => st.querySelector(sel), kid = q('.rig-kid'), fist = q('.rig-fist'), crack = q('.rig-crack'), flash = q('.rig-flash'), txt = q('.rig-text'), mouth = q('#rigMouth');
+    const A = (e, k, o) => e.animate(k, {fill: 'forwards', ...o}).finished;
+    const shake = () => $('game').animate([{transform: 'translate(0,0)'}, {transform: 'translate(-18px,10px)'}, {transform: 'translate(16px,-12px)'}, {transform: 'translate(-12px,-8px)'}, {transform: 'translate(10px,8px)'}, {transform: 'translate(0,0)'}], {duration: 450});
+    const slam = (text, color) => {
+      txt.textContent = text; txt.style.setProperty('--tc', color);
+      A(txt, [{opacity: 0, transform: 'scale(3.2)'}, {opacity: 1, transform: 'scale(1)'}], {duration: 280, easing: 'cubic-bezier(.2,1.5,.4,1)'}); shake();
+    };
+    await A(kid, [{opacity: 0, transform: 'translateY(60px) scale(.9)'}, {opacity: 1, transform: 'none'}], {duration: 550, easing: 'ease-out'});
+    await sleep(300);
+    A(mouth, [{transform: 'scale(1)'}, {transform: 'scale(1.7)'}], {duration: 300});
+    await A(kid, [{transform: 'none'}, {transform: 'translateX(-36px) rotate(-7deg) scale(.95)'}], {duration: 500, easing: 'ease-in-out'});
+    fist.style.opacity = 1;
+    A(kid, [{transform: 'translateX(-36px) rotate(-7deg) scale(.95)'}, {transform: 'translateX(14px) rotate(5deg) scale(1.18)'}], {duration: 330, easing: 'ease-in'});
+    await A(fist, [{transform: 'translate(-50%,-50%) translate(90px,170px) scale(.14)'}, {transform: 'translate(-50%,-50%) translate(0,-6%) scale(7)'}], {duration: 330, easing: 'cubic-bezier(.55,0,1,.7)'});
+    fist.style.opacity = 0;
+    A(flash, [{opacity: 1}, {opacity: 0}], {duration: 600});
+    A(crack, [{opacity: 0, transform: 'scale(.6)'}, {opacity: 1, transform: 'scale(1)'}], {duration: 160});
+    slam('ADMIN POWER ACTIVATED', '#ff3b4a');
+    await sleep(1500);
+    slam('OWNER RIGGED THE GAME', '#ffd76a');
+    await sleep(1700);
+    await A(st, [{opacity: 1}, {opacity: 0}], {duration: 450});
+    st.remove();
+  }
+
   async function draw(){
-    const pool = eligible();
+    let pool = eligible();
+    const rigged = rigArmed;
+    if (rigged && !pool.some(p => p.login === OWNER.login)) pool = pool.concat({login: OWNER.login, display: entrants.get(OWNER.login) || OWNER.name});
     if (!pool.length || drawing) return;
-    entriesOpen = false; drawing = true; updateUI();
-    const mode = MODES.find(m => m.id === cfg().mode), winner = pick(pool);
+    rigArmed = false; entriesOpen = false; drawing = true; updateUI();
+    const mode = MODES.find(m => m.id === cfg().mode);
+    const winner = rigged ? pool.find(p => p.login === OWNER.login) : pick(pool);
     await openGame(mode);
-    try { if (!reduce) await playRounds(mode, pool, $('gBody'), winner); }
+    try { if (!reduce){ if (rigged) await rigIntro($('gBody')); await playRounds(mode, pool, $('gBody'), winner); } }
     catch (e) { console.error(e); }
     $('gTitle').textContent = mode.emoji + ' ' + mode.name; $('gSkip').hidden = true;
+    $('gLab').textContent = rigged ? 'Owner rigged the game' : 'Winner';
     winners.add(winner.login); drawing = false;
-    $('gName').textContent = winner.display; $('gWin').hidden = false;
-    const ln = $('lastName'); ln.className = 'name'; ln.textContent = winner.display; $('drum').classList.add('won');
+    const cls = isOwner(winner.login) ? 'name sparkle' : 'name';
+    $('gName').className = cls; $('gName').textContent = winner.display; $('gWin').hidden = false;
+    const ln = $('lastName'); ln.className = cls; ln.textContent = winner.display; $('drum').classList.add('won');
     renderList(); renderWinners(); burst();
   }
+
+  // Glow the owner's name wherever it shows up inside the games
+  const ownerKeys = () => [OWNER.login, (entrants.get(OWNER.login) || '').toLowerCase()];
+  const markOwner = e => { if (e && e.nodeType === 1 && e.children.length === 0) e.classList.toggle('og', ownerKeys().includes(e.textContent.trim().toLowerCase())); };
+  new MutationObserver(recs => {
+    for (const r of recs){
+      if (r.type === 'characterData'){ markOwner(r.target.parentElement); continue; }
+      markOwner(r.target);
+      r.addedNodes.forEach(n => { if (n.nodeType === 1){ markOwner(n); n.querySelectorAll('*').forEach(markOwner); } else if (n.nodeType === 3) markOwner(n.parentElement); });
+    }
+  }).observe($('gBody'), {childList: true, subtree: true, characterData: true});
 
   // ---------- Snow + confetti ----------
   const sv = $('snow'), sx = sv.getContext('2d'), fv = $('fx'), fx = fv.getContext('2d');
