@@ -146,12 +146,12 @@ li.w{color:var(--win);font-weight:600}
 @keyframes pulse{to{box-shadow:0 0 0 3px var(--win),0 0 22px 8px rgba(255,215,106,.95),0 0 46px 16px rgba(255,160,40,.55)}}
 .tn{display:flex;flex-direction:column;min-width:0;font-weight:600;overflow:hidden;text-overflow:ellipsis}
 .otag{align-self:flex-start;margin-top:3px;font-size:.65rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:var(--win);color:#1b1400;border-radius:999px;padding:1px 9px}
-.own,.og{color:var(--win)!important;font-weight:800;text-shadow:0 0 6px var(--win),0 0 16px rgba(255,170,40,.85)}
-.sparkle{position:relative;display:inline-block;margin:0 .6em;color:var(--win);text-shadow:0 0 10px var(--win),0 0 26px rgba(255,170,40,.85);animation:shine 1.3s ease-in-out infinite alternate}
-.sparkle::before,.sparkle::after{content:"✨";position:absolute;font-size:.5em;animation:twinkle 1.1s ease-in-out infinite}
+.own,.og,.sparkle{font-weight:800;color:transparent!important;-webkit-text-fill-color:transparent!important;background:linear-gradient(90deg,#ff3b3b,#ff9f1a,#ffe14d,#3ddc84,#38bdf8,#8b5cf6,#ff4fd8,#ff3b3b) 0 0/240px 100% repeat-x;-webkit-background-clip:text;background-clip:text;animation:rainflow 2.4s linear infinite;filter:drop-shadow(0 0 5px rgba(255,200,80,.75))}
+@keyframes rainflow{to{background-position:240px 0}}
+.sparkle{position:relative;display:inline-block;margin:0 .6em;filter:drop-shadow(0 0 8px rgba(255,200,80,.9)) drop-shadow(0 0 18px rgba(255,150,40,.6))}
+.sparkle::before,.sparkle::after{content:"✨";position:absolute;font-size:.5em;color:#ffe9a0!important;-webkit-text-fill-color:#ffe9a0!important;animation:twinkle 1.1s ease-in-out infinite}
 .sparkle::before{top:-.35em;left:-.7em}
 .sparkle::after{bottom:-.15em;right:-.7em;animation-delay:.55s}
-@keyframes shine{to{filter:brightness(1.4)}}
 @keyframes twinkle{0%,100%{opacity:0;transform:scale(.3) rotate(0)}50%{opacity:1;transform:scale(1.3) rotate(35deg)}}
 .mcard.soon{cursor:not-allowed}
 .mcard.soon .mbody{opacity:.55;border-style:dashed}
@@ -275,7 +275,7 @@ li.w{color:var(--win);font-weight:600}
     const img = el('img'); img.alt = ''; img.referrerPolicy = 'no-referrer';
     img.onerror = () => { img.remove(); av.textContent = u.name[0].toUpperCase(); };
     img.src = u.img || 'https://unavatar.io/twitch/' + u.login;
-    av.append(img); tn.append(el('span', '', u.name)); if (u.owner) tn.append(el('span', 'otag', 'Owner'));
+    av.append(img); tn.append(el('span', u.owner ? 'own' : '', u.name)); if (u.owner) tn.append(el('span', 'otag', 'Owner'));
     row.append(av, tn); $('topUsers').append(row);
   });
   const isOwner = login => login === OWNER.login;
