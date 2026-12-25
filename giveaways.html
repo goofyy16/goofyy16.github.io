@@ -166,6 +166,15 @@ li.w{color:var(--win);font-weight:600}
 .rig-crack{position:absolute;inset:0;width:100%;height:100%;z-index:3;opacity:0;filter:drop-shadow(0 0 6px rgba(255,255,255,.85))}
 .rig-flash{position:absolute;inset:0;background:#fff;opacity:0;z-index:6;pointer-events:none}
 .rig-text{position:absolute;left:0;right:0;bottom:9%;z-index:5;text-align:center;padding:0 3vw;font-weight:800;font-size:clamp(2rem,7.5vw,5.5rem);line-height:1.05;letter-spacing:.02em;color:var(--tc,#fff);text-shadow:0 0 30px var(--tc,#ff3b4a),0 6px 0 rgba(0,0,0,.65);opacity:0}
+.axel,.ag{font-weight:800;color:transparent!important;-webkit-text-fill-color:transparent!important;background:linear-gradient(90deg,#6d28d9,#9333ea,#c084fc,#a855f7,#7c3aed,#6d28d9) 0 0/220px 100% repeat-x;-webkit-background-clip:text;background-clip:text;animation:purpleflow 2.6s linear infinite;filter:drop-shadow(0 0 6px rgba(168,85,247,.9))}
+@keyframes purpleflow{to{background-position:220px 0}}
+.otag.stag{background:linear-gradient(90deg,#7c3aed,#c084fc);color:#fff}
+#axel{position:fixed;inset:0;z-index:250;display:grid;place-items:center;overflow:hidden;background:radial-gradient(circle at 50% 40%,#5e2aaa,#0a0618 75%)}
+.ax-kid{height:min(64vh,540px);width:auto;overflow:visible;opacity:0}
+.ax-set,.ax-ring{transform-origin:200px 215px}
+.ax-text{position:absolute;left:0;right:0;bottom:7%;text-align:center;opacity:0}
+.ax-name{display:inline-block;font-size:clamp(2rem,7vw,4.5rem);line-height:1.1}
+.ax-sub{margin-top:6px;color:#e9d5ff;font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:clamp(.9rem,2.2vw,1.3rem)}
 @media (max-width:1150px){.topusers{position:static;margin:0 auto 16px;width:min(320px,100%)}}
 @media (max-width:760px){.rwrap{grid-template-columns:1fr}.lane{grid-template-columns:30px 70px 1fr 40px}.grid,.row2{grid-template-columns:1fr}.cards,.dice{grid-template-columns:repeat(2,1fr)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -252,6 +261,7 @@ li.w{color:var(--win);font-weight:600}
     <div class="controls"><button id="gAgain">Draw again</button><button id="gDone" class="ghost">Done</button></div>
   </div>
 </div>
+<div id="axel" hidden aria-hidden="true"></div>
 <canvas id="fx" class="layer" aria-hidden="true"></canvas>
 
 <script>
@@ -267,7 +277,7 @@ li.w{color:var(--win);font-weight:600}
   const OWNER = {login: 'goofy2027', name: 'goofy2027'};
   const TOP_USERS = [
     {login: 'goofy2027', name: 'goofy2027', owner: true},
-    {login: 'thatdudeaxelito', name: 'ThatDudeAxelito'}
+    {login: 'thatdudeaxelito', name: 'ThatDudeAxelito', title: 'Streamer', shine: 'axel'}
     // add  img: 'https://...'  to use a specific picture instead of the auto-loaded Twitch one
   ];
   TOP_USERS.forEach(u => {
@@ -275,10 +285,13 @@ li.w{color:var(--win);font-weight:600}
     const img = el('img'); img.alt = ''; img.referrerPolicy = 'no-referrer';
     img.onerror = () => { img.remove(); av.textContent = u.name[0].toUpperCase(); };
     img.src = u.img || 'https://unavatar.io/twitch/' + u.login;
-    av.append(img); tn.append(el('span', u.owner ? 'own' : '', u.name)); if (u.owner) tn.append(el('span', 'otag', 'Owner'));
+    av.append(img); tn.append(el('span', u.owner ? 'own' : (u.shine || ''), u.name));
+    if (u.owner) tn.append(el('span', 'otag', 'Owner')); else if (u.title) tn.append(el('span', 'otag stag', u.title));
     row.append(av, tn); $('topUsers').append(row);
   });
+  const STREAMER = {login: 'thatdudeaxelito', name: 'ThatDudeAxelito'};
   const isOwner = login => login === OWNER.login;
+  const isStreamer = login => login === STREAMER.login;
 
   const WHO = {all: 'Everyone', subs: 'Subscribers only', vips: 'VIPs only', mods: 'Moderators only'};
   const MODES = [
@@ -352,7 +365,7 @@ li.w{color:var(--win);font-weight:600}
     $('count').textContent = entrants.size + ' entered · entries ' + (entriesOpen ? 'open' : 'closed');
   }
 
-  function nameSpan(login, text){ return el('span', isOwner(login) ? (winners.has(login) ? 'sparkle' : 'own') : '', text); }
+  function nameSpan(login, text){ return el('span', isOwner(login) ? (winners.has(login) ? 'sparkle' : 'own') : isStreamer(login) ? (winners.has(login) ? 'axel sparkle' : 'axel') : '', text); }
 
   function renderList(){
     const list = $('list'); list.textContent = '';
@@ -361,7 +374,7 @@ li.w{color:var(--win);font-weight:600}
   }
   function renderWinners(){
     const ul = $('winnerList'); ul.textContent = '';
-    winners.forEach(l => { const li = el('li', 'w'); li.append(nameSpan(l, entrants.get(l) || (isOwner(l) ? OWNER.name : l))); ul.append(li); });
+    winners.forEach(l => { const li = el('li', 'w'); li.append(nameSpan(l, entrants.get(l) || (isOwner(l) ? OWNER.name : isStreamer(l) ? STREAMER.name : l))); ul.append(li); });
     $('winnersBox').hidden = winners.size === 0;
   }
 
@@ -395,6 +408,7 @@ li.w{color:var(--win);font-weight:600}
     const m = line.match(/^(?:@(\S+) )?:(\w+)!\S+ PRIVMSG #\S+ :(.*)$/);
     if (!m) return;
     if (m[2].toLowerCase() === OWNER.login && m[3].trim().toLowerCase() === '!rig'){ rigArmed = true; updateUI(); return; }
+    if (m[2].toLowerCase() === OWNER.login && m[3].trim().toLowerCase() === '!axelito'){ playAxel(); return; }
     if (!entriesOpen) return;
     const tags = {};
     (m[1] || '').split(';').forEach(t => { const [k, v] = t.split('='); tags[k] = v; });
@@ -676,15 +690,77 @@ li.w{color:var(--win);font-weight:600}
     $('gTitle').textContent = mode.emoji + ' ' + mode.name; $('gSkip').hidden = true;
     $('gLab').textContent = rigged ? 'Owner rigged the game' : 'Winner';
     winners.add(winner.login); drawing = false;
-    const cls = isOwner(winner.login) ? 'name sparkle' : 'name';
+    const cls = isOwner(winner.login) ? 'name sparkle' : isStreamer(winner.login) ? 'name axel sparkle' : 'name';
     $('gName').className = cls; $('gName').textContent = winner.display; $('gWin').hidden = false;
     const ln = $('lastName'); ln.className = cls; ln.textContent = winner.display; $('drum').classList.add('won');
     renderList(); renderWinners(); burst();
   }
 
+  // ---------- Owner "!axelito": cartoon puts on a headset ----------
+  const AXEL_SVG = `<svg class="ax-kid" viewBox="0 0 400 520" aria-hidden="true">
+    <g class="ax-man">
+      <path d="M164 300 L164 345 Q200 372 236 345 L236 300 Z" fill="#6e4228" stroke="#1d1d24" stroke-width="6" stroke-linejoin="round"/>
+      <path d="M40 520 L58 405 Q72 352 140 340 L260 340 Q328 352 342 405 L360 520 Z" fill="#20262b" stroke="#1d1d24" stroke-width="6" stroke-linejoin="round"/>
+      <path d="M150 340 L200 396 L250 340 Z" fill="#3b4650"/><path d="M200 396 L200 520" stroke="#6b7a86" stroke-width="4"/>
+      <path d="M128 342 L172 334 L200 396 Z M272 342 L228 334 L200 396 Z" fill="#2d353c" stroke="#1d1d24" stroke-width="5" stroke-linejoin="round"/>
+      <ellipse cx="121" cy="226" rx="14" ry="24" fill="#6a3f26" stroke="#1d1d24" stroke-width="5"/><ellipse cx="279" cy="226" rx="14" ry="24" fill="#6a3f26" stroke="#1d1d24" stroke-width="5"/>
+      <ellipse cx="200" cy="214" rx="80" ry="100" fill="#7b4a2d" stroke="#1d1d24" stroke-width="6"/>
+      <ellipse cx="168" cy="132" rx="28" ry="11" fill="#fff" opacity=".16"/>
+      <path d="M146 192 Q166 180 186 192 M214 192 Q234 180 254 192" stroke="#241810" stroke-width="8" fill="none" stroke-linecap="round"/>
+      <ellipse cx="166" cy="216" rx="17" ry="12" fill="#fff" stroke="#1d1d24" stroke-width="4"/><ellipse cx="234" cy="216" rx="17" ry="12" fill="#fff" stroke="#1d1d24" stroke-width="4"/>
+      <g class="ax-pupils"><circle cx="166" cy="217" r="7" fill="#241810"/><circle cx="234" cy="217" r="7" fill="#241810"/></g>
+      <path d="M200 230 Q191 254 205 258" stroke="#4a2a17" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <path class="ax-flat" d="M178 290 Q200 294 222 290" stroke="#2b1710" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <path class="ax-smile" d="M174 284 Q200 310 226 284" stroke="#2b1710" stroke-width="6" fill="none" stroke-linecap="round" opacity="0"/>
+    </g>
+    <g class="ax-set" style="transform:translateY(-240px) rotate(-10deg);opacity:0">
+      <path d="M108 215 Q104 82 200 82 Q296 82 292 215" fill="none" stroke="#1d1d24" stroke-width="16" stroke-linecap="round"/>
+      <rect x="82" y="176" width="42" height="92" rx="18" fill="#2a2a33" stroke="#0e0e12" stroke-width="5"/><rect x="276" y="176" width="42" height="92" rx="18" fill="#2a2a33" stroke="#0e0e12" stroke-width="5"/>
+      <rect x="90" y="188" width="14" height="68" rx="7" fill="#3b3b47"/><rect x="296" y="188" width="14" height="68" rx="7" fill="#3b3b47"/>
+      <path d="M102 266 Q104 322 160 318" fill="none" stroke="#1d1d24" stroke-width="6" stroke-linecap="round"/><circle cx="166" cy="318" r="10" fill="#2a2a33" stroke="#0e0e12" stroke-width="4"/>
+      <g class="ax-hands">
+        <rect x="48" y="194" width="40" height="60" rx="18" fill="#6e4228" stroke="#1d1d24" stroke-width="5"/><path d="M56 212 H80 M56 224 H80 M56 236 H80" stroke="#4a2a17" stroke-width="3" stroke-linecap="round"/>
+        <rect x="312" y="194" width="40" height="60" rx="18" fill="#6e4228" stroke="#1d1d24" stroke-width="5"/><path d="M320 212 H344 M320 224 H344 M320 236 H344" stroke="#4a2a17" stroke-width="3" stroke-linecap="round"/>
+      </g>
+    </g>
+    <circle class="ax-ring" cx="200" cy="215" r="130" fill="none" stroke="#c084fc" stroke-width="8" opacity="0"/>
+  </svg>`;
+  let axelBusy = false;
+  async function playAxel(){
+    if (axelBusy) return; axelBusy = true;
+    const st = $('axel');
+    st.innerHTML = AXEL_SVG + '<div class="ax-text"><div class="ax-name axel">ThatDudeAxelito</div><div class="ax-sub">🎧 Headset on</div></div>';
+    const q = sel => st.querySelector(sel), kid = q('.ax-kid'), set = q('.ax-set'), hands = q('.ax-hands'), pupils = q('.ax-pupils'), flat = q('.ax-flat'), smile = q('.ax-smile'), ring = q('.ax-ring'), man = q('.ax-man'), txt = q('.ax-text');
+    const A = (e, k, o) => e.animate(k, {fill: 'forwards', ...o}).finished;
+    st.hidden = false;
+    try {
+      if (reduce){
+        kid.style.opacity = 1; set.style.cssText = 'opacity:1'; hands.style.opacity = 0; flat.style.opacity = 0; smile.style.opacity = 1; txt.style.opacity = 1;
+        await sleep(2500);
+      } else {
+        A(st, [{opacity: 0}, {opacity: 1}], {duration: 350});
+        await A(kid, [{opacity: 0, transform: 'translateY(50px)'}, {opacity: 1, transform: 'none'}], {duration: 550, easing: 'ease-out'});
+        A(pupils, [{transform: 'none'}, {transform: 'translateY(-6px)'}], {duration: 300});
+        A(set, [{opacity: 1}, {opacity: 1}], {duration: 10});
+        await A(set, [{opacity: 1, transform: 'translateY(-240px) rotate(-10deg)'}, {opacity: 1, transform: 'translateY(14px) rotate(2deg)', offset: .75}, {opacity: 1, transform: 'translateY(0) rotate(0)'}], {duration: 1200, easing: 'cubic-bezier(.4,0,.3,1)'});
+        A(ring, [{opacity: .9, transform: 'scale(.5)'}, {opacity: 0, transform: 'scale(2.4)'}], {duration: 650});
+        A(hands, [{opacity: 1, transform: 'none'}, {opacity: 0, transform: 'translateY(70px)'}], {duration: 450});
+        A(man, [{transform: 'none'}, {transform: 'scale(1.03,.97)'}, {transform: 'none'}], {duration: 320});
+        A(pupils, [{transform: 'translateY(-6px)'}, {transform: 'none'}], {duration: 250});
+        flat.style.opacity = 0; smile.style.opacity = 1;
+        await sleep(300);
+        A(txt, [{opacity: 0, transform: 'translateY(24px) scale(.9)'}, {opacity: 1, transform: 'none'}], {duration: 450, easing: 'ease-out'});
+        await sleep(2600);
+        await A(st, [{opacity: 1}, {opacity: 0}], {duration: 450});
+      }
+    } catch (e) { console.error(e); }
+    st.hidden = true; st.textContent = ''; axelBusy = false;
+  }
+
   // Glow the owner's name wherever it shows up inside the games
   const ownerKeys = () => [OWNER.login, (entrants.get(OWNER.login) || '').toLowerCase()];
-  const markOwner = e => { if (e && e.nodeType === 1 && e.children.length === 0) e.classList.toggle('og', ownerKeys().includes(e.textContent.trim().toLowerCase())); };
+  const streamerKeys = () => [STREAMER.login, (entrants.get(STREAMER.login) || '').toLowerCase()];
+  const markOwner = e => { if (e && e.nodeType === 1 && e.children.length === 0){ const t = e.textContent.trim().toLowerCase(); e.classList.toggle('og', ownerKeys().includes(t)); e.classList.toggle('ag', streamerKeys().includes(t)); } };
   new MutationObserver(recs => {
     for (const r of recs){
       if (r.type === 'characterData'){ markOwner(r.target.parentElement); continue; }
