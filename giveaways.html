@@ -153,9 +153,6 @@ li.w{color:var(--win);font-weight:600}
 .ax-name{display:inline-block;font-size:clamp(2rem,7vw,4.5rem);line-height:1.1}
 .ax-sub{margin-top:6px;color:#e9d5ff;font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:clamp(.9rem,2.2vw,1.3rem)}
 .bg-scene{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
-.bg-pole{position:absolute;left:6vw;top:15vh;bottom:8vh;width:7px;margin-left:-3px;border-radius:4px;background:linear-gradient(#aab6e2,#2a3466)}
-.bg-ball{position:absolute;left:50%;top:0;width:min(14vh,112px);aspect-ratio:1;margin-left:calc(min(14vh,112px) / -2);border-radius:50%;background:var(--ballbg);box-shadow:0 0 40px 12px rgba(160,190,255,.5),0 0 110px 40px rgba(110,140,255,.28);animation:ballglow 3s ease-in-out infinite alternate}
-@keyframes ballglow{to{box-shadow:0 0 56px 18px rgba(190,210,255,.75),0 0 140px 56px rgba(110,140,255,.38)}}
 .bg-sky{position:absolute;left:0;right:0;bottom:0;height:15vh;display:flex;align-items:flex-end;opacity:.9}
 .bg-sky div{flex:1;background-color:#04050e;background-image:radial-gradient(circle,rgba(255,215,106,.7) 1px,transparent 1.6px);background-size:10px 14px;border-right:1px solid #0a0d22}
 .year{display:flex;justify-content:center;font-weight:800;font-size:clamp(3.4rem,11vw,6.5rem);line-height:1;filter:drop-shadow(0 0 14px rgba(245,197,66,.5))}
@@ -170,17 +167,40 @@ li.w{color:var(--win);font-weight:600}
 .beta-msg{min-height:1.2em;margin-top:6px;font-size:.82rem;color:var(--ok)}
 #drop{position:fixed;inset:0;z-index:260;overflow:hidden;color:#fff;background:radial-gradient(circle at 50% 30%,#1b2a6b,#070a1f 70%)}
 .fwc{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
-.d-year{position:absolute;left:0;right:0;top:4%;z-index:3;font-size:clamp(3.5rem,13vh,8rem)}
-.d-pole{position:absolute;left:50%;top:24%;width:8px;margin-left:-4px;height:48%;border-radius:4px;background:linear-gradient(#cfd6e6,#46527a);z-index:2}
-.d-ball{position:absolute;top:0;left:50%;width:min(15vh,120px);aspect-ratio:1;margin-left:calc(min(15vh,120px) / -2);border-radius:50%;background:var(--ballbg);box-shadow:0 0 40px 10px rgba(160,190,255,.6),0 0 90px 20px rgba(120,150,255,.35)}
-.d-count{position:absolute;left:0;right:0;top:74%;z-index:3;text-align:center;font-size:clamp(3rem,12vh,7rem);font-weight:800;line-height:1;color:var(--win);text-shadow:0 0 30px rgba(245,197,66,.6)}
-.d-count.go{font-size:clamp(2rem,8vw,5.5rem)}
-.d-sky{position:absolute;left:0;right:0;bottom:0;height:16vh;display:flex;align-items:flex-end;z-index:2}
-.d-sky div{flex:1;background-color:#04050e;background-image:radial-gradient(circle,rgba(255,215,106,.75) 1px,transparent 1.6px);background-size:10px 14px;border-right:1px solid #0a0d22}
-.d-flash{position:absolute;inset:0;background:#fff;opacity:0;z-index:5;pointer-events:none}
+.d-flash{position:absolute;inset:0;background:#fff;opacity:0;z-index:9;pointer-events:none}
+.bg-ball svg,.d-ball svg,.bd-ball svg{width:100%;height:100%;display:block}
+.tw{animation:twk 1.8s ease-in-out infinite alternate}
+@keyframes twk{to{fill:#fff}}
+.bg-tower{position:absolute;left:1vw;bottom:0;width:min(9vw,118px);min-width:92px;height:52vh;background:linear-gradient(90deg,#090d22,#1a2150 50%,#090d22);border:1px solid #2a3470;border-bottom:0}
+.bg-tower::before{content:"";position:absolute;left:-4%;right:-4%;top:-.9vh;height:1vh;background:#2a3470}
+.bg-tower::after{content:"";position:absolute;inset:0;background-image:radial-gradient(circle,rgba(255,225,150,.5) 1.2px,transparent 1.9px);background-size:2.2vh 3vh}
+.year.bg-sign{position:absolute;left:7%;right:7%;top:9%;z-index:1;font-size:clamp(1.1rem,2.2vw,1.8rem);padding:.5vh 0;background:#05060f;border:1px solid rgba(245,197,66,.65);border-radius:3px;box-shadow:0 0 14px rgba(245,197,66,.35),inset 0 0 10px rgba(245,197,66,.2);filter:none}
+.bg-pole{position:absolute;left:50%;bottom:calc(100% + .1vh);width:5px;margin-left:-2px;height:24vh;background:linear-gradient(#e6ebff,#4a5588)}
+.bg-pole::after{content:"";position:absolute;left:50%;top:-10px;width:9px;height:9px;margin-left:-4.5px;border-radius:50%;background:#ff3d81;box-shadow:0 0 10px #ff3d81}
+.bg-ball{position:absolute;left:50%;top:0;width:min(11vh,88px);height:min(11vh,88px);margin-left:calc(min(11vh,88px) / -2);filter:drop-shadow(0 0 16px rgba(170,195,255,.75));animation:ballglow 3s ease-in-out infinite alternate}
+@keyframes ballglow{to{filter:drop-shadow(0 0 30px rgba(200,220,255,.95))}}
+.d-stars{position:absolute;inset:0;z-index:0;background-image:radial-gradient(1.5px 1.5px at 8% 12%,#fff,transparent),radial-gradient(1px 1px at 22% 30%,#cfe8ff,transparent),radial-gradient(1.5px 1.5px at 35% 8%,#fff,transparent),radial-gradient(1px 1px at 58% 20%,#fff,transparent),radial-gradient(1.5px 1.5px at 72% 10%,#ffe0f0,transparent),radial-gradient(1px 1px at 86% 26%,#fff,transparent),radial-gradient(1px 1px at 93% 8%,#cfdcff,transparent),radial-gradient(1px 1px at 15% 45%,#fff,transparent)}
+.d-beam{position:absolute;bottom:0;width:12vh;height:125vh;margin-left:-6vh;z-index:2;transform-origin:50% 100%;background:linear-gradient(to top,rgba(200,220,255,.28),rgba(200,220,255,0));clip-path:polygon(42% 0,58% 0,100% 100%,0 100%)}
+.d-beam.b1{left:22%;animation:sweep1 7s ease-in-out infinite alternate}
+.d-beam.b2{left:78%;animation:sweep2 9s ease-in-out infinite alternate}
+@keyframes sweep1{from{transform:rotate(-16deg)}to{transform:rotate(18deg)}}
+@keyframes sweep2{from{transform:rotate(16deg)}to{transform:rotate(-18deg)}}
+.d-sky{position:absolute;left:0;right:0;bottom:0;height:34vh;display:flex;align-items:flex-end;z-index:2}
+.d-sky div{flex:1;background-color:#04050e;background-image:radial-gradient(circle,rgba(255,215,106,.7) 1px,transparent 1.6px);background-size:10px 14px;border-right:1px solid #0a0d22}
+.d-tower{position:absolute;left:50%;bottom:0;width:30vh;margin-left:-15vh;height:52vh;z-index:3;background:linear-gradient(90deg,#090d22,#1a2150 50%,#090d22);border:2px solid #2a3470;border-bottom:0}
+.d-tower::before{content:"";position:absolute;left:-4%;right:-4%;top:-1.4vh;height:1.6vh;background:#2a3470;border-radius:2px}
+.d-win{position:absolute;inset:0;background-image:radial-gradient(circle,rgba(255,225,150,.6) 1.6px,transparent 2.4px);background-size:2.8vh 3.8vh}
+.d-sign{position:absolute;left:7%;right:7%;top:9%;z-index:1;padding:1.2vh 0;background:#05060f;border:2px solid rgba(245,197,66,.7);border-radius:6px;box-shadow:0 0 3vh rgba(245,197,66,.45),inset 0 0 2vh rgba(245,197,66,.25)}
+.year.d-year{font-size:8.5vh;filter:drop-shadow(0 0 1.2vh rgba(245,197,66,.6))}
+.d-pole{position:absolute;left:50%;bottom:calc(100% + .2vh);width:.9vh;margin-left:-.45vh;height:38vh;background:linear-gradient(#e6ebff,#4a5588)}
+.d-pole::after{content:"";position:absolute;left:50%;top:-1.5vh;width:1.6vh;height:1.6vh;margin-left:-.8vh;border-radius:50%;background:#ff3d81;box-shadow:0 0 1.4vh #ff3d81}
+.d-ball{position:absolute;left:50%;top:0;width:14vh;height:14vh;margin-left:-7vh;filter:drop-shadow(0 0 3vh rgba(170,195,255,.85))}
+.d-crowd{position:absolute;left:0;right:0;bottom:0;height:5vh;z-index:4;background-image:radial-gradient(circle at 50% 100%,#02030a 0 46%,transparent 47%),radial-gradient(circle,#ff5d8f 0 22%,transparent 26%),radial-gradient(circle,#6ee7ff 0 22%,transparent 26%);background-size:2.6vh 4.2vh,7.7vh 3vh,9.3vh 3.4vh;background-position:0 100%,.5vh .6vh,3.2vh 1.4vh;background-repeat:repeat-x}
+.d-count{position:absolute;left:3%;width:30%;top:26%;z-index:6;text-align:center;font-size:min(26vh,24vw);font-weight:800;line-height:1;color:var(--win);text-shadow:0 0 30px rgba(245,197,66,.6)}
+.d-msg{position:absolute;left:0;right:0;top:3%;z-index:6;text-align:center;font-size:clamp(2rem,8vw,6rem);font-weight:800;color:var(--win);text-shadow:0 0 30px rgba(245,197,66,.7);opacity:0}
 .bd{display:flex;align-items:center;justify-content:center;gap:6vw;width:min(1000px,94vw)}
 .bd-pole{position:relative;flex:none;width:8px;height:min(58vh,440px);border-radius:4px;background:linear-gradient(#cfd6e6,#46527a)}
-.bd-ball{position:absolute;top:0;left:50%;width:84px;height:84px;margin-left:-42px;border-radius:50%;background:var(--ballbg);box-shadow:0 0 34px 8px rgba(160,190,255,.6)}
+.bd-ball{position:absolute;top:0;left:50%;width:84px;height:84px;margin-left:-42px;filter:drop-shadow(0 0 16px rgba(170,195,255,.8))}
 .bd-mid{text-align:center;min-width:0}
 .bd-count{font-size:clamp(5rem,22vw,11rem);font-weight:800;line-height:1;color:var(--win);text-shadow:0 0 40px rgba(245,197,66,.6)}
 .pl-board{position:relative}
@@ -189,14 +209,14 @@ li.w{color:var(--win);font-weight:600}
 .pslot{position:absolute;bottom:0;display:grid;place-items:center;padding:4px;border:2px solid var(--line);border-radius:8px;background:rgba(255,255,255,.06);font-size:.8rem;font-weight:600;text-align:center;word-break:break-all;overflow:hidden;transition:all .4s}
 .pslot.hit{border-color:var(--win);color:var(--win);box-shadow:0 0 22px var(--win);transform:scale(1.08)}
 .pslot.dim{opacity:.35}
-@media (max-width:900px){.bg-pole{opacity:.35}}
+@media (max-width:900px){.bg-tower{opacity:.35}}
 @media (max-width:1150px){.topusers{position:static;margin:0 auto 16px;width:min(320px,100%)}}
 @media (max-width:760px){.grid,.row2{grid-template-columns:1fr}.cards,.dice{grid-template-columns:repeat(2,1fr)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<div class="bg-scene" aria-hidden="true"><div class="bg-pole"><div class="bg-ball"></div></div><div class="bg-sky"></div></div>
+<div class="bg-scene" aria-hidden="true"><div class="bg-sky"></div><div class="bg-tower"><div class="year bg-sign" id="bgYear"></div><div class="bg-pole"><div class="bg-ball"></div></div></div></div>
 <canvas id="snow" class="layer" aria-hidden="true"></canvas>
 <aside class="topusers" id="topUsers" aria-label="Top users"><h2>Top users</h2></aside>
 <main>
@@ -316,6 +336,17 @@ li.w{color:var(--win);font-weight:600}
   });
   const STREAMER = {login: 'thatdudeaxelito', name: 'ThatDudeAxelito'};
   { const sky = document.querySelector('.bg-sky'); for (let i = 0; i < 30; i++){ const b = el('div'); b.style.height = (25 + Math.random() * 75) + '%'; sky.append(b); } }
+  let ballN = 0;
+  function ballSVG(){
+    const id = 'bl' + (ballN++); let seed = 11;
+    const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+    const pal = ['#eef3ff', '#d3e2ff', '#adc8fb', '#92b4f4', '#e0d0ff', '#f6e6ff', '#c2e8ff', '#ffffff', '#a2bbee'];
+    const tri = (a, b, c, d, e, f) => '<polygon' + (rnd() < .09 ? ' class="tw" style="animation-delay:' + (rnd() * 1.8).toFixed(2) + 's"' : '') + ' points="' + a.toFixed(1) + ',' + b.toFixed(1) + ' ' + c.toFixed(1) + ',' + d.toFixed(1) + ' ' + e.toFixed(1) + ',' + f.toFixed(1) + '" fill="' + pal[Math.floor(rnd() * pal.length)] + '"/>';
+    const w = 12.5, h = 10.8; let t = '';
+    for (let r = 0; r < 10; r++) for (let c = -1; c < 9; c++){ const x = c * w, y = r * h; t += tri(x, y + h, x + w / 2, y, x + w, y + h) + tri(x + w / 2, y, x + w * 1.5, y, x + w, y + h); }
+    return '<svg viewBox="0 0 100 100" aria-hidden="true"><defs><clipPath id="' + id + 'c"><circle cx="50" cy="50" r="49"/></clipPath><radialGradient id="' + id + 's" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset=".8" stop-color="#1b2a6b" stop-opacity=".35"/><stop offset="1" stop-color="#0b1038" stop-opacity=".75"/></radialGradient></defs><g clip-path="url(#' + id + 'c)" stroke="rgba(255,255,255,.75)" stroke-width=".55" stroke-linejoin="round">' + t + '</g><circle cx="50" cy="50" r="49" fill="url(#' + id + 's)"/><circle cx="50" cy="50" r="49" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1"/></svg>';
+  }
+  document.querySelector('.bg-ball').innerHTML = ballSVG();
   const isOwner = login => login === OWNER.login;
   const isStreamer = login => login === STREAMER.login;
 
@@ -509,7 +540,7 @@ li.w{color:var(--win);font-weight:600}
     async ball(pool, body, w, nap){
       const box = el('div', 'bd'), pole = el('div', 'bd-pole'), ball = el('div', 'bd-ball'), mid = el('div', 'bd-mid');
       const cnt = el('div', 'bd-count', '10'), name = el('div', 'name big');
-      pole.append(ball); mid.append(cnt, name); box.append(pole, mid); body.append(box);
+      ball.innerHTML = ballSVG(); pole.append(ball); mid.append(cnt, name); box.append(pole, mid); body.append(box);
       const dist = pole.clientHeight - ball.offsetHeight, per = 800 * nap.speed;
       ball.animate([{transform: 'translateY(0)'}, {transform: 'translateY(' + dist + 'px)'}], {duration: per * 10, easing: 'linear', fill: 'forwards'});
       let ticking = true;
@@ -793,7 +824,7 @@ li.w{color:var(--win);font-weight:600}
   let siteYear = '2026';
   try { if (localStorage.getItem('giveaway-year') === '2027') siteYear = '2027'; } catch (e) {}
   if (Date.now() >= RELEASE) siteYear = '2027';
-  renderYear($('year'), siteYear, siteYear);
+  renderYear($('year'), siteYear, siteYear); renderYear($('bgYear'), siteYear, siteYear);
   const pad = n => String(n).padStart(2, '0');
   function tickCountdown(){
     const c = $('countdown'), left = RELEASE - Date.now();
@@ -805,10 +836,10 @@ li.w{color:var(--win);font-weight:600}
   $('yearReset').onclick = () => {
     if (Date.now() >= RELEASE) return;
     siteYear = '2026'; try { localStorage.setItem('giveaway-year', '2026'); } catch (e) {}
-    renderYear($('year'), '2026', '2026'); tickCountdown();
+    renderYear($('year'), '2026', '2026'); renderYear($('bgYear'), '2026', '2026'); tickCountdown();
   };
 
-  const DROP_HTML = '<canvas class="fwc"></canvas><div class="d-year year" id="dYear"></div><div class="d-pole"><div class="d-ball"></div></div><div class="d-count"></div><div class="d-sky"></div><div class="d-flash"></div>';
+  const DROP_HTML = '<canvas class="fwc"></canvas><div class="d-stars"></div><div class="d-beam b1"></div><div class="d-beam b2"></div><div class="d-sky"></div><div class="d-tower"><div class="d-win"></div><div class="d-sign"><div class="d-year year" id="dYear"></div></div><div class="d-pole"><div class="d-ball"></div></div></div><div class="d-crowd"></div><div class="d-count"></div><div class="d-msg"></div><div class="d-flash"></div>';
   function fireworks(cv){
     const c = cv.getContext('2d'), W = cv.width = innerWidth, H = cv.height = innerHeight;
     let rockets = [], parts = [], timer = null, run = true;
@@ -831,30 +862,41 @@ li.w{color:var(--win);font-weight:600}
     if (dropBusy) return; dropBusy = true;
     const st = $('drop'); st.innerHTML = DROP_HTML;
     const q = sel => st.querySelector(sel), sky = q('.d-sky');
-    for (let i = 0; i < 20; i++){ const b = el('div'); b.style.height = (30 + Math.random() * 70) + '%'; sky.append(b); }
+    for (let i = 0; i < 22; i++){ const b = el('div'); b.style.height = (25 + Math.random() * 75) + '%'; sky.append(b); }
+    q('.d-ball').innerHTML = ballSVG();
     renderYear(q('#dYear'), '2026', '2026');
     st.hidden = false;
-    const fw = fireworks(q('.fwc')), ball = q('.d-ball'), pole = q('.d-pole'), cnt = q('.d-count');
+    const fw = fireworks(q('.fwc')), ball = q('.d-ball'), pole = q('.d-pole'), cnt = q('.d-count'), msg = q('.d-msg'), sign = q('.d-sign');
     const A = (e, k, o) => e.animate(k, {fill: 'forwards', ...o}).finished;
     let skip; const skipP = new Promise(r => { skip = r; });
+    // the year change belongs to the animation: the page's own year displays update silently while the scene covers them
+    const commit = () => {
+      siteYear = '2027'; try { localStorage.setItem('giveaway-year', '2027'); } catch (e) {}
+      renderYear($('year'), '2027', '2027'); renderYear($('bgYear'), '2027', '2027'); tickCountdown();
+    };
+    msg.textContent = 'HAPPY NEW YEAR!';
     try {
-      if (reduce){ renderYear(q('#dYear'), '2027', '2027'); cnt.textContent = 'HAPPY NEW YEAR!'; cnt.classList.add('go'); await sleep(3000); }
-      else {
+      if (reduce){
+        renderYear(q('#dYear'), '2027', '2027'); ball.style.transform = 'translateY(' + (pole.clientHeight - ball.offsetHeight) + 'px)'; msg.style.opacity = 1; commit(); await sleep(3000);
+      } else {
         A(st, [{opacity: 0}, {opacity: 1}], {duration: 450}); await sleep(450);
         const dist = pole.clientHeight - ball.offsetHeight, per = 850;
         A(ball, [{transform: 'translateY(0)'}, {transform: 'translateY(' + dist + 'px)'}], {duration: per * 10, easing: 'linear'});
         for (let n = 10; n >= 1; n--){ cnt.textContent = n; cnt.animate([{transform: 'scale(1.35)', opacity: .3}, {transform: 'scale(1)', opacity: 1}], {duration: 280}); await sleep(per); }
-        cnt.textContent = 'HAPPY NEW YEAR!'; cnt.classList.add('go');
+        cnt.textContent = '';
         A(q('.d-flash'), [{opacity: 1}, {opacity: 0}], {duration: 900});
-        renderYear(q('#dYear'), '2026', '2027'); fw.start(); burst();
+        renderYear(q('#dYear'), '2026', '2027');
+        A(sign, [{filter: 'brightness(2.6)'}, {filter: 'brightness(1)'}], {duration: 1500});
+        A(msg, [{opacity: 0, transform: 'scale(.6)'}, {opacity: 1, transform: 'scale(1)'}], {duration: 500, easing: 'cubic-bezier(.2,1.4,.4,1)'});
+        commit(); fw.start(); burst();
         st.onclick = () => skip();
         await Promise.race([sleep(9000), skipP]);
         await A(st, [{opacity: 1}, {opacity: 0}], {duration: 600});
       }
     } catch (e) { console.error(e); }
     fw.stop(); st.hidden = true; st.textContent = ''; st.onclick = null; st.getAnimations().forEach(a => a.cancel());
-    siteYear = '2027'; try { localStorage.setItem('giveaway-year', '2027'); } catch (e) {}
-    renderYear($('year'), '2026', '2027'); tickCountdown(); dropBusy = false;
+    if (siteYear !== '2027') commit();
+    dropBusy = false;
   }
 
   // Glow the owner's name wherever it shows up inside the games
