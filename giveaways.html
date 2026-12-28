@@ -213,7 +213,8 @@ li.w{color:var(--win);font-weight:600}
 .cs{font-size:.8rem;color:var(--muted)}.cs.on{color:var(--ok)}.cs.error{color:var(--bad)}
 .chform{margin-top:12px;display:grid;gap:12px;padding:14px;border:1px dashed var(--line);border-radius:10px}
 .pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin-top:10px}
-.pcard{border:1px solid var(--line);border-radius:10px;padding:14px;background:rgba(255,255,255,.04)}
+.pcard{cursor:pointer;border:1px solid var(--line);border-radius:10px;padding:14px;background:rgba(255,255,255,.04)}
+.pcard.sel{border-color:var(--accent2);box-shadow:0 0 0 2px var(--accent2)}
 .pcard .pn{display:inline-block;font-size:1.5rem;margin-bottom:4px}
 .pcard small{display:block;color:var(--muted);font-size:.8rem;margin-top:2px}
 .bd{display:flex;align-items:center;justify-content:flex-start;gap:4vw;width:100%;padding-left:4vw}
@@ -334,17 +335,25 @@ li.w{color:var(--win);font-weight:600}
     <div class="card-box set" id="paintOpen" hidden>
       <div>
         <h2>January 2027 collection</h2>
-        <div class="hint">Preview mode. Paints you assign below show up on that player’s name in lists and games.</div>
+        <div class="hint">Click a paint to pick it, then claim it below. Your name wears it in lists and games.</div>
         <div class="pgrid" id="paintGrid"></div>
       </div>
       <div>
-        <h2>Assign a paint</h2>
+        <h2>Claim your paint</h2>
         <div class="row2">
-          <div><label for="pUser">Player name</label><input type="text" id="pUser" placeholder="Twitch name or YouTube display name" autocomplete="off" spellcheck="false"></div>
+          <div><label for="pUser">Your username</label><input type="text" id="pUser" placeholder="Twitch name or YouTube display name" autocomplete="off" spellcheck="false"></div>
           <div><label for="pSel">Paint</label><select id="pSel"></select></div>
         </div>
-        <div class="beta-row" style="margin-top:10px"><button type="button" id="pAssign">Assign paint</button></div>
-        <div id="pList" style="margin-top:12px"></div>
+        <div class="beta-row" style="margin-top:10px"><button type="button" id="pAssign">Claim paint</button></div>
+        <div class="beta-msg" id="pMsg" role="status"></div>
+        <h2 style="margin-top:18px">Claims</h2>
+        <div id="pList"></div>
+      </div>
+      <div id="pExportWrap">
+        <h2>Save claims in the code</h2>
+        <div class="hint">Copy every claim as <code>paints.json</code>, then commit that file next to <code>index.html</code> in your repo. The site loads it automatically.</div>
+        <div class="beta-row" style="margin-top:10px"><button type="button" id="pExport" class="ghost">Copy claims as paints.json</button></div>
+        <textarea id="pExportBox" readonly hidden rows="6" style="width:100%;margin-top:10px;font:inherit;font-size:.8rem;color:var(--text);background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:6px;padding:8px"></textarea>
       </div>
     </div>
   </section>
@@ -462,7 +471,8 @@ li.w{color:var(--win);font-weight:600}
   $('tabMain').onclick = () => showTab('main'); $('tabSet').onclick = () => showTab('set'); $('tabPaint').onclick = () => showTab('paint');
 
   // ---------- Paints (animated name styles) ----------
-  const PAINTS_LIVE = false;      // set to true on release day to show paints to everyone
+  const PAINTS_LIVE = true;       // true = paints are released to everyone (false = coming soon, preview code only)
+  const PAINT_DB_URL = '';        // optional shared store so claims are saved for everyone (see README)
   const PAINTS = [
     {id: 'fresh', name: 'Fresh Start', theme: 'New Year', month: 'January 2027', how: 'Visit the site in the first week of January'},
     {id: 'frost', name: 'Frostbite', theme: 'Winter', month: 'January 2027', how: 'Enter 3 giveaways'},
@@ -470,43 +480,88 @@ li.w{color:var(--win);font-weight:600}
     {id: 'og', name: 'Day One OG', theme: 'OG', month: 'January 2027', how: 'Be here in January 2027'},
     {id: 'zero', name: 'Double Zero', theme: 'Roulette', month: 'January 2027', how: 'Win 2 giveaways'}
   ];
-  let paintAssign = {};
+  const paintKey = t => String(t || '').trim().toLowerCase().replace(/^@/, '').replace(/[^a-z0-9_\- ]/g, '_').slice(0, 40);
+  let paintAssign = {}, fileClaims = {}, sharedClaims = {};      // this browser / paints.json / shared database
   try { paintAssign = JSON.parse(localStorage.getItem('giveaway-paints') || '{}') || {}; } catch (e) {}
   const savePaints = () => { try { localStorage.setItem('giveaway-paints', JSON.stringify(paintAssign)); } catch (e) {} };
+  const allClaims = () => ({...fileClaims, ...sharedClaims, ...paintAssign});
   const paintsOn = () => PAINTS_LIVE || preview;
   function paintClassFor(login, display){
     if (!paintsOn()) return '';
-    const id = paintAssign[String(login).toLowerCase()] || paintAssign[String(display || '').toLowerCase()];
+    const m = allClaims(), id = m[paintKey(login)] || m[paintKey(display)];
     return id && PAINTS.some(p => p.id === id) ? 'pt pt-' + id : '';
+  }
+  const dbBase = () => PAINT_DB_URL.replace(/\/$/, '');
+  async function loadClaims(){
+    try { const r = await fetch('paints.json', {cache: 'no-store'}); if (r.ok){ const j = await r.json(); if (j && typeof j === 'object') fileClaims = j; } } catch (e) {}
+    if (PAINT_DB_URL) try { const r = await fetch(dbBase() + '/paints.json'); if (r.ok){ const j = await r.json(); if (j && typeof j === 'object') sharedClaims = j; } } catch (e) {}
+    paintsUI(); refreshNames();
+  }
+  async function dbClaim(n, id){
+    try {
+      const u = dbBase() + '/paints/' + encodeURIComponent(n) + '.json';
+      const cur = await (await fetch(u)).json();
+      if (cur && cur !== id) return 'taken';
+      const r = await fetch(u, {method: 'PUT', body: JSON.stringify(id)});
+      if (r.ok) sharedClaims[n] = id;
+      return r.ok ? 'ok' : 'error';
+    } catch (e) { return 'error'; }
   }
   const refreshNames = () => { renderList(); renderWinners(); };
   function paintsUI(){
     const open = paintsOn(); $('paintLocked').hidden = open; $('paintOpen').hidden = !open;
     if (!open) return;
-    const grid = $('paintGrid'); grid.textContent = '';
-    PAINTS.forEach(p => { const c = el('div', 'pcard'); c.append(el('span', 'pn pt pt-' + p.id, p.name), el('small', '', p.theme + ' · ' + p.month), el('small', '', 'How to get (planned): ' + p.how)); grid.append(c); });
+    $('pExportWrap').hidden = !preview;      // owner tool: only while the preview code is on
     const sel = $('pSel'); if (!sel.options.length) PAINTS.forEach(p => { const o = el('option', '', p.name); o.value = p.id; sel.append(o); });
-    const list = $('pList'); list.textContent = '';
-    Object.entries(paintAssign).forEach(([n, id]) => {
-      const p = PAINTS.find(x => x.id === id); if (!p) return;
-      const row = el('div', 'chitem'), x = el('button', 'ghost x', '✕'); x.type = 'button'; x.setAttribute('aria-label', 'Remove paint from ' + n);
-      x.onclick = () => { delete paintAssign[n]; savePaints(); paintsUI(); refreshNames(); };
-      row.append(el('span', 'pt pt-' + id, n), el('span', 'hint', p.name), x); list.append(row);
+    const grid = $('paintGrid'); grid.textContent = '';
+    PAINTS.forEach(p => {
+      const c = el('div', 'pcard' + (sel.value === p.id ? ' sel' : '')); c.tabIndex = 0; c.setAttribute('role', 'button');
+      c.append(el('span', 'pn pt pt-' + p.id, p.name), el('small', '', p.theme + ' · ' + p.month));
+      const choose = () => { sel.value = p.id; paintsUI(); };
+      c.onclick = choose; c.onkeydown = e => { if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); choose(); } };
+      grid.append(c);
     });
-    if (!list.children.length) list.append(el('div', 'hint', 'No paints assigned yet.'));
+    const list = $('pList'); list.textContent = '';
+    const src = k => k in paintAssign ? 'this browser' : k in sharedClaims ? 'shared' : 'paints.json';
+    Object.entries(allClaims()).forEach(([n, id]) => {
+      const p = PAINTS.find(x => x.id === id); if (!p) return;
+      const row = el('div', 'chitem'); row.append(el('span', 'pt pt-' + id, n), el('span', 'hint', p.name + ' · ' + src(n)));
+      if (n in paintAssign){
+        const x = el('button', 'ghost x', '✕'); x.type = 'button'; x.setAttribute('aria-label', 'Remove paint from ' + n);
+        x.onclick = () => { delete paintAssign[n]; savePaints(); paintsUI(); refreshNames(); }; row.append(x);
+      }
+      list.append(row);
+    });
+    if (!list.children.length) list.append(el('div', 'hint', 'No claims yet.'));
   }
-  $('pAssign').onclick = () => {
-    const n = $('pUser').value.trim().toLowerCase().replace(/^@/, ''); if (!n) return;
-    paintAssign[n] = $('pSel').value; savePaints(); $('pUser').value = ''; paintsUI(); refreshNames();
+  $('pSel').addEventListener('change', paintsUI);
+  $('pAssign').onclick = async () => {
+    const msg = (t, bad) => { $('pMsg').textContent = t; $('pMsg').style.color = bad ? 'var(--bad)' : ''; };
+    const n = paintKey($('pUser').value), id = $('pSel').value;
+    if (n.length < 2) return msg('Type your username first.', true);
+    if (n === OWNER.login || n === STREAMER.login) return msg('That name already has its own paint.', true);
+    let shared = false;
+    if (PAINT_DB_URL){
+      msg('Saving…'); const r = await dbClaim(n, id);
+      if (r === 'taken') return msg('That name already claimed a paint.', true);
+      shared = r === 'ok';
+    }
+    paintAssign[n] = id; savePaints(); $('pUser').value = ''; paintsUI(); refreshNames();
+    msg(shared ? 'Claimed! Saved for everyone.' : 'Claimed! Saved in this browser only.');
   };
   $('pUser').addEventListener('keydown', e => { if (e.key === 'Enter') $('pAssign').click(); });
+  $('pExport').onclick = async () => {
+    const json = JSON.stringify(Object.fromEntries(Object.entries(allClaims()).sort()), null, 2), box = $('pExportBox');
+    box.value = json; box.hidden = false;
+    try { await navigator.clipboard.writeText(json); $('pExport').textContent = 'Copied!'; setTimeout(() => { $('pExport').textContent = 'Copy claims as paints.json'; }, 1800); } catch (e) { box.select(); }
+  };
   $('paintCode').onclick = () => { showTab('set'); $('betaCode').focus(); };
 
   const storePreview = v => { try { localStorage.setItem('giveaway-preview', v); } catch (e) {} };
   function betaUI(){
     $('betaBtn').textContent = preview ? 'Lock preview' : 'Unlock';
     $('betaCode').hidden = preview; $('yearReset').hidden = !preview;
-    $('betaMsg').textContent = preview ? 'Preview on: unreleased modes and paints are available.' : '';
+    $('betaMsg').textContent = preview ? 'Preview on: unreleased modes are available.' : '';
     paintsUI();
   }
   $('betaBtn').onclick = () => {
@@ -1167,7 +1222,7 @@ li.w{color:var(--win);font-weight:600}
   $('gAgain').onclick = async () => { await closeGame(); draw(); };
   $('gSkip').onclick = () => { skipRounds = true; $('gSkip').hidden = true; };
   addEventListener('keydown', e => { if (e.key === 'Escape' && !drawing && !$('game').hidden) closeGame(); });
-  updateSummary(); updateUI();
+  updateSummary(); updateUI(); loadClaims();
 })();
 </script>
 </body>
