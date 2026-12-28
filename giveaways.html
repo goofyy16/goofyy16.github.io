@@ -30,7 +30,7 @@ h1 .tree{color:var(--accent2)}
 .tabs button{background:transparent;color:var(--text);border:1px solid var(--line);border-radius:999px;padding:9px 22px}
 .tabs button[aria-selected=true]{background:var(--accent);border-color:var(--accent);color:#1a1200}
 label{display:block;font-size:.85rem;color:var(--muted);margin-bottom:6px}
-input[type=text],select{width:100%;font:inherit;color:var(--text);background:rgba(0,0,0,.22);border:1px solid var(--line);border-radius:6px;padding:10px 12px}
+input[type=text],input[type=password],select{width:100%;font:inherit;color:var(--text);background:rgba(0,0,0,.22);border:1px solid var(--line);border-radius:6px;padding:10px 12px}
 select option{color:#14263a;background:#fff}
 input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid var(--win);outline-offset:2px}
 input[type=checkbox]{accent-color:var(--accent2)}
@@ -198,6 +198,24 @@ li.w{color:var(--win);font-weight:600}
 .d-crowd{position:absolute;left:0;right:0;bottom:0;height:5vh;z-index:4;background-image:radial-gradient(circle at 50% 100%,#02030a 0 46%,transparent 47%),radial-gradient(circle,#ff5d8f 0 22%,transparent 26%),radial-gradient(circle,#6ee7ff 0 22%,transparent 26%);background-size:2.6vh 4.2vh,7.7vh 3vh,9.3vh 3.4vh;background-position:0 100%,.5vh .6vh,3.2vh 1.4vh;background-repeat:repeat-x}
 .d-count{position:absolute;left:3%;width:30%;top:26%;z-index:6;text-align:center;font-size:min(26vh,24vw);font-weight:800;line-height:1;color:var(--win);text-shadow:0 0 30px rgba(245,197,66,.6)}
 .d-msg{position:absolute;left:0;right:0;top:3%;z-index:6;text-align:center;font-size:clamp(2rem,8vw,6rem);font-weight:800;color:var(--win);text-shadow:0 0 30px rgba(245,197,66,.7);opacity:0}
+.pt{font-weight:800;color:transparent!important;-webkit-text-fill-color:transparent!important;background:var(--pg) 0 0/var(--pw,240px) 100% repeat-x;-webkit-background-clip:text;background-clip:text;animation:ptflow var(--pt,3s) linear infinite;filter:drop-shadow(0 0 5px var(--pc,rgba(255,255,255,.4)))}
+@keyframes ptflow{to{background-position:var(--pw,240px) 0}}
+.pt-fresh{--pg:linear-gradient(90deg,#f5c542,#fff3c4,#ff9ecb,#fff3c4,#f5c542);--pc:rgba(255,200,90,.85);--pt:2.6s}
+.pt-frost{--pg:linear-gradient(90deg,#ffffff,#bfe9ff,#6ec6ff,#e8f8ff,#ffffff);--pc:rgba(120,200,255,.9);--pt:4s}
+.pt-aurora{--pg:linear-gradient(90deg,#34d399,#22d3ee,#818cf8,#c084fc,#34d399);--pc:rgba(52,211,153,.8);--pt:3.2s}
+.pt-og{--pg:linear-gradient(90deg,#16a34a,#84cc16,#d9f99d,#84cc16,#16a34a);--pc:rgba(132,204,22,.8);--pt:3.6s}
+.pt-zero{--pg:repeating-linear-gradient(90deg,#e11d48 0 18px,#f8fafc 18px 36px,#e11d48 36px 54px,#f8fafc 54px 72px,#16a34a 72px 90px,#f8fafc 90px 108px);--pw:108px;--pc:rgba(255,215,106,.7);--pt:2.4s}
+.hint{color:var(--muted);font-size:.85rem}
+.chitem{display:flex;align-items:center;gap:10px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;margin-bottom:8px;min-width:0}
+.chitem .x{margin-left:auto;padding:2px 10px;font-size:.8rem}
+.chp{flex:none;font-size:.68rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:2px 9px;border-radius:999px;color:#fff}
+.chp.tw{background:#9146ff}.chp.yt{background:#e11d2e}
+.cs{font-size:.8rem;color:var(--muted)}.cs.on{color:var(--ok)}.cs.error{color:var(--bad)}
+.chform{margin-top:12px;display:grid;gap:12px;padding:14px;border:1px dashed var(--line);border-radius:10px}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin-top:10px}
+.pcard{border:1px solid var(--line);border-radius:10px;padding:14px;background:rgba(255,255,255,.04)}
+.pcard .pn{display:inline-block;font-size:1.5rem;margin-bottom:4px}
+.pcard small{display:block;color:var(--muted);font-size:.8rem;margin-top:2px}
 .bd{display:flex;align-items:center;justify-content:flex-start;gap:4vw;width:100%;padding-left:4vw}
 .g-body>.bd{max-width:none}
 .bd-pole{position:relative;flex:none;width:8px;height:min(58vh,440px);border-radius:4px;background:linear-gradient(#cfd6e6,#46527a)}
@@ -208,7 +226,7 @@ li.w{color:var(--win);font-weight:600}
 .pl-board{position:relative}
 .peg{position:absolute;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#cfd6e6;box-shadow:0 0 8px rgba(207,214,230,.7)}
 .pball{position:absolute;left:0;top:0;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3c4,#f5c542 60%,#b8860b);box-shadow:0 0 14px rgba(245,197,66,.9);z-index:2}
-.pslot{position:absolute;bottom:0;display:grid;place-items:center;padding:4px;border:2px solid var(--line);border-radius:8px;background:rgba(255,255,255,.06);font-size:.8rem;font-weight:600;text-align:center;word-break:break-all;overflow:hidden;transition:all .4s}
+.pslot{position:absolute;bottom:0;display:grid;place-items:center;padding:4px;border:2px solid var(--line);border-radius:8px;background:rgba(255,255,255,.06);font-size:.8rem;font-weight:600;text-align:center;word-break:break-all;overflow:hidden;transition:all .4s;color:#cfd6ea}
 .pslot.hit{border-color:var(--win);color:var(--win);box-shadow:0 0 22px var(--win);transform:scale(1.08)}
 .pslot.dim{opacity:.35}
 @media (max-width:900px){.bg-tower{opacity:.35}}
@@ -232,6 +250,7 @@ li.w{color:var(--win);font-weight:600}
   <div class="tabs" role="tablist">
     <button role="tab" id="tabMain" aria-selected="true" aria-controls="panelMain">Giveaway</button>
     <button role="tab" id="tabSet" aria-selected="false" aria-controls="panelSet">Settings</button>
+    <button role="tab" id="tabPaint" aria-selected="false" aria-controls="panelPaint">Paints</button>
   </div>
 
   <section id="panelMain" role="tabpanel" aria-labelledby="tabMain">
@@ -259,21 +278,30 @@ li.w{color:var(--win);font-weight:600}
   <section id="panelSet" role="tabpanel" aria-labelledby="tabSet" hidden>
     <div class="card-box set">
       <div>
-        <h2>Platform</h2>
-        <div class="seg">
-          <button type="button" aria-pressed="true">Twitch</button>
-          <button type="button" disabled aria-disabled="true">YouTube <span class="soon">Coming soon</span></button>
+        <h2>Channels</h2>
+        <div id="chList"></div>
+        <button type="button" id="addChanBtn" class="ghost">+ Add channel</button>
+        <div class="chform" id="chForm" hidden>
+          <div class="seg" role="group" aria-label="Platform">
+            <button type="button" id="chpTw" aria-pressed="true">Twitch</button>
+            <button type="button" id="chpYt" aria-pressed="false">YouTube</button>
+          </div>
+          <div class="row2">
+            <div><label for="chName" id="chNameLab">Twitch name</label><input type="text" id="chName" placeholder="e.g. yourchannel" autocomplete="off" spellcheck="false"></div>
+            <div id="ytBox" hidden><label for="ytKey">YouTube API key</label><input type="password" id="ytKey" placeholder="Paste your key" autocomplete="off" spellcheck="false"></div>
+          </div>
+          <div class="hint" id="ytHelp" hidden>Paste your live stream link (or video ID). YouTube chat needs a free YouTube Data API key from Google Cloud. It is saved only in this browser.</div>
+          <div class="beta-row"><button type="button" id="chAdd">Add</button><button type="button" id="chCancel" class="ghost">Cancel</button></div>
+          <div class="beta-msg" id="chMsg" role="status"></div>
         </div>
+        <div class="hint" style="margin-top:8px">Add one channel or both. Entries from every connected channel go into the same giveaway.</div>
       </div>
       <div class="row2">
-        <div><label for="channel">Twitch name</label><input type="text" id="channel" placeholder="e.g. yourchannel" autocomplete="off" spellcheck="false"></div>
         <div><label for="keyword">Entry keyword</label><input type="text" id="keyword" placeholder="e.g. !enter" autocomplete="off" spellcheck="false"></div>
-      </div>
-      <div class="row2">
         <div><label for="who">Who can join</label>
           <select id="who">
             <option value="all">Everyone</option>
-            <option value="subs">Subscribers only</option>
+            <option value="subs">Subscribers / members only</option>
             <option value="vips">VIPs only</option>
             <option value="mods">Moderators only</option>
           </select>
@@ -293,6 +321,30 @@ li.w{color:var(--win);font-weight:600}
           <div class="beta-msg" id="betaMsg" role="status"></div>
           <button type="button" id="yearReset" class="ghost" hidden>Reset year display to 2026</button>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="panelPaint" role="tabpanel" aria-labelledby="tabPaint" hidden>
+    <div class="card-box" id="paintLocked">
+      <h2>Paints</h2>
+      <p>Name paints are <b>coming soon</b>. Every month brings new animated styles for your name, and you’ll collect them by visiting the site and competing in giveaways. The January 2027 collection is on the way.</p>
+      <button type="button" id="paintCode" class="ghost">Have a code?</button>
+    </div>
+    <div class="card-box set" id="paintOpen" hidden>
+      <div>
+        <h2>January 2027 collection</h2>
+        <div class="hint">Preview mode. Paints you assign below show up on that player’s name in lists and games.</div>
+        <div class="pgrid" id="paintGrid"></div>
+      </div>
+      <div>
+        <h2>Assign a paint</h2>
+        <div class="row2">
+          <div><label for="pUser">Player name</label><input type="text" id="pUser" placeholder="Twitch name or YouTube display name" autocomplete="off" spellcheck="false"></div>
+          <div><label for="pSel">Paint</label><select id="pSel"></select></div>
+        </div>
+        <div class="beta-row" style="margin-top:10px"><button type="button" id="pAssign">Assign paint</button></div>
+        <div id="pList" style="margin-top:12px"></div>
       </div>
     </div>
   </section>
@@ -318,7 +370,7 @@ li.w{color:var(--win);font-weight:600}
   const sleep = ms => new Promise(r => setTimeout(r, ms));
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const entrants = new Map(), winners = new Set();
-  let ws = null, channel = '', entriesOpen = false, drawing = false, wantConnected = false, rigArmed = false;
+  let entriesOpen = false, drawing = false, rigArmed = false;
 
   // ---- Owner & Top users (edit here) ----
   const OWNER = {login: 'goofy2027', name: 'goofy2027'};
@@ -383,17 +435,17 @@ li.w{color:var(--win);font-weight:600}
     if (!mg.querySelector('input:checked')) mg.querySelector('input:not(:disabled)').checked = true;
   }
   renderModes('classic');
-  const cfg = () => ({channel: $('channel').value.trim().toLowerCase().replace(/^#/, ''), keyword: $('keyword').value.trim(), who: $('who').value, mode: document.querySelector('input[name=mode]:checked').value});
+  const cfg = () => ({keyword: $('keyword').value.trim(), who: $('who').value, mode: document.querySelector('input[name=mode]:checked').value});
   function updateSummary(){
     const c = cfg(), m = MODES.find(x => x.id === c.mode);
-    $('summary').textContent = (c.channel ? '#' + c.channel : 'No channel set') + ' · ' + (c.keyword ? 'keyword “' + c.keyword + '”' : 'no keyword') + ' · ' + WHO[c.who] + ' · ' + m.name;
+    const ch = chans.length ? chans.map(x => x.p === 'twitch' ? '#' + x.n : 'YouTube').join(' + ') : 'No channels';
+    $('summary').textContent = ch + ' · ' + (c.keyword ? 'keyword “' + c.keyword + '”' : 'no keyword') + ' · ' + WHO[c.who] + ' · ' + m.name;
   }
   function saveSettings(){
     try { localStorage.setItem('giveaway-settings', JSON.stringify({...cfg(), exact: $('exact').checked, noRepeat: $('noRepeat').checked, noStreamer: $('noStreamer').checked})); } catch (e) {}
   }
   try {
     const d = JSON.parse(localStorage.getItem('giveaway-settings') || '{}');
-    if (d.channel) $('channel').value = d.channel;
     if (d.keyword) $('keyword').value = d.keyword;
     if (WHO[d.who]) $('who').value = d.who;
     ['exact', 'noRepeat', 'noStreamer'].forEach(k => { if (typeof d[k] === 'boolean') $(k).checked = d[k]; });
@@ -403,18 +455,59 @@ li.w{color:var(--win);font-weight:600}
   $('panelSet').addEventListener('input', onSet); $('panelSet').addEventListener('change', onSet);
 
   function showTab(which){
-    const main = which === 'main';
-    $('panelMain').hidden = !main; $('panelSet').hidden = main;
-    $('tabMain').setAttribute('aria-selected', main); $('tabSet').setAttribute('aria-selected', !main);
+    const P = {main: 'panelMain', set: 'panelSet', paint: 'panelPaint'}, T = {main: 'tabMain', set: 'tabSet', paint: 'tabPaint'};
+    Object.keys(P).forEach(k => { $(P[k]).hidden = k !== which; $(T[k]).setAttribute('aria-selected', k === which); });
     updateSummary();
   }
-  $('tabMain').onclick = () => showTab('main'); $('tabSet').onclick = () => showTab('set');
+  $('tabMain').onclick = () => showTab('main'); $('tabSet').onclick = () => showTab('set'); $('tabPaint').onclick = () => showTab('paint');
+
+  // ---------- Paints (animated name styles) ----------
+  const PAINTS_LIVE = false;      // set to true on release day to show paints to everyone
+  const PAINTS = [
+    {id: 'fresh', name: 'Fresh Start', theme: 'New Year', month: 'January 2027', how: 'Visit the site in the first week of January'},
+    {id: 'frost', name: 'Frostbite', theme: 'Winter', month: 'January 2027', how: 'Enter 3 giveaways'},
+    {id: 'aurora', name: 'Northern Lights', theme: 'Winter', month: 'January 2027', how: 'Win a giveaway'},
+    {id: 'og', name: 'Day One OG', theme: 'OG', month: 'January 2027', how: 'Be here in January 2027'},
+    {id: 'zero', name: 'Double Zero', theme: 'Roulette', month: 'January 2027', how: 'Win 2 giveaways'}
+  ];
+  let paintAssign = {};
+  try { paintAssign = JSON.parse(localStorage.getItem('giveaway-paints') || '{}') || {}; } catch (e) {}
+  const savePaints = () => { try { localStorage.setItem('giveaway-paints', JSON.stringify(paintAssign)); } catch (e) {} };
+  const paintsOn = () => PAINTS_LIVE || preview;
+  function paintClassFor(login, display){
+    if (!paintsOn()) return '';
+    const id = paintAssign[String(login).toLowerCase()] || paintAssign[String(display || '').toLowerCase()];
+    return id && PAINTS.some(p => p.id === id) ? 'pt pt-' + id : '';
+  }
+  const refreshNames = () => { renderList(); renderWinners(); };
+  function paintsUI(){
+    const open = paintsOn(); $('paintLocked').hidden = open; $('paintOpen').hidden = !open;
+    if (!open) return;
+    const grid = $('paintGrid'); grid.textContent = '';
+    PAINTS.forEach(p => { const c = el('div', 'pcard'); c.append(el('span', 'pn pt pt-' + p.id, p.name), el('small', '', p.theme + ' · ' + p.month), el('small', '', 'How to get (planned): ' + p.how)); grid.append(c); });
+    const sel = $('pSel'); if (!sel.options.length) PAINTS.forEach(p => { const o = el('option', '', p.name); o.value = p.id; sel.append(o); });
+    const list = $('pList'); list.textContent = '';
+    Object.entries(paintAssign).forEach(([n, id]) => {
+      const p = PAINTS.find(x => x.id === id); if (!p) return;
+      const row = el('div', 'chitem'), x = el('button', 'ghost x', '✕'); x.type = 'button'; x.setAttribute('aria-label', 'Remove paint from ' + n);
+      x.onclick = () => { delete paintAssign[n]; savePaints(); paintsUI(); refreshNames(); };
+      row.append(el('span', 'pt pt-' + id, n), el('span', 'hint', p.name), x); list.append(row);
+    });
+    if (!list.children.length) list.append(el('div', 'hint', 'No paints assigned yet.'));
+  }
+  $('pAssign').onclick = () => {
+    const n = $('pUser').value.trim().toLowerCase().replace(/^@/, ''); if (!n) return;
+    paintAssign[n] = $('pSel').value; savePaints(); $('pUser').value = ''; paintsUI(); refreshNames();
+  };
+  $('pUser').addEventListener('keydown', e => { if (e.key === 'Enter') $('pAssign').click(); });
+  $('paintCode').onclick = () => { showTab('set'); $('betaCode').focus(); };
 
   const storePreview = v => { try { localStorage.setItem('giveaway-preview', v); } catch (e) {} };
   function betaUI(){
     $('betaBtn').textContent = preview ? 'Lock preview' : 'Unlock';
     $('betaCode').hidden = preview; $('yearReset').hidden = !preview;
-    $('betaMsg').textContent = preview ? 'Preview on: unreleased modes are available.' : '';
+    $('betaMsg').textContent = preview ? 'Preview on: unreleased modes and paints are available.' : '';
+    paintsUI();
   }
   $('betaBtn').onclick = () => {
     const sel = document.querySelector('input[name=mode]:checked');
@@ -422,7 +515,7 @@ li.w{color:var(--win);font-weight:600}
     else if ($('betaCode').value.trim().toLowerCase() === 'goof'){ preview = true; storePreview('1'); $('betaCode').value = ''; }
     else { $('betaMsg').textContent = 'That code isn’t valid.'; $('betaMsg').style.color = 'var(--bad)'; return; }
     $('betaMsg').style.color = '';
-    renderModes(sel && sel.value); betaUI(); onSet();
+    renderModes(sel && sel.value); betaUI(); onSet(); refreshNames();
   };
   $('betaCode').addEventListener('keydown', e => { if (e.key === 'Enter') $('betaBtn').click(); });
   betaUI();
@@ -434,23 +527,23 @@ li.w{color:var(--win);font-weight:600}
     const out = [];
     for (const [login, display] of entrants){
       if ($('noRepeat').checked && winners.has(login)) continue;
-      if ($('noStreamer').checked && login === channel) continue;
+      if ($('noStreamer').checked && (twitchNames().includes(login) || ytOwners.has(login))) continue;
       out.push({login, display});
     }
     return out;
   }
 
   function updateUI(){
-    const connected = ws && ws.readyState === WebSocket.OPEN;
+    const connected = anyOn();
     $('openBtn').disabled = !connected || drawing;
     $('openBtn').textContent = entriesOpen ? 'Close entries' : 'Open entries';
     $('drawBtn').disabled = drawing || (eligible().length === 0 && !rigArmed);
     $('resetBtn').disabled = drawing;
-    $('connectBtn').textContent = connected ? 'Disconnect' : 'Connect to chat';
+    $('connectBtn').textContent = conns.size ? 'Disconnect' : 'Connect to chat';
     $('count').textContent = entrants.size + ' entered · entries ' + (entriesOpen ? 'open' : 'closed');
   }
 
-  function nameSpan(login, text){ return el('span', isOwner(login) ? (winners.has(login) ? 'sparkle' : 'own') : isStreamer(login) ? (winners.has(login) ? 'axel sparkle' : 'axel') : '', text); }
+  function nameSpan(login, text){ return el('span', isOwner(login) ? (winners.has(login) ? 'sparkle' : 'own') : isStreamer(login) ? (winners.has(login) ? 'axel sparkle' : 'axel') : paintClassFor(login, text), text); }
 
   function renderList(){
     const list = $('list'); list.textContent = '';
@@ -463,54 +556,160 @@ li.w{color:var(--win);font-weight:600}
     $('winnersBox').hidden = winners.size === 0;
   }
 
-  // ---------- Twitch chat (anonymous, read-only) ----------
-  function connect(){
-    channel = cfg().channel;
-    if (!/^\w{3,25}$/.test(channel)){ showTab('set'); $('channel').focus(); setStatus('Add your Twitch name in Settings.', 'err'); return; }
-    wantConnected = true; setStatus('Connecting to #' + channel + '…');
-    ws = new WebSocket('wss://irc-ws.chat.twitch.tv:443');
-    ws.onopen = () => {
-      ws.send('CAP REQ :twitch.tv/tags');
-      ws.send('PASS SCHMOOPIIE');
-      ws.send('NICK justinfan' + Math.floor(10000 + Math.random() * 89999));
-      ws.send('JOIN #' + channel);
-    };
-    ws.onmessage = e => e.data.split('\r\n').forEach(handleLine);
-    ws.onerror = () => setStatus('Connection error. Check the channel name and try again.', 'err');
-    ws.onclose = () => {
-      if (wantConnected){ setStatus('Disconnected. Reconnecting…', 'err'); setTimeout(() => wantConnected && connect(), 3000); }
-      else setStatus('Not connected');
-      updateUI();
-    };
-    updateUI();
+  // ---------- Channels: Twitch + YouTube (read-only) ----------
+  let chans = [];
+  try { chans = JSON.parse(localStorage.getItem('giveaway-channels') || '[]').filter(c => c && (c.p === 'twitch' || c.p === 'youtube') && c.n); } catch (e) {}
+  const conns = new Map(), ytOwners = new Set();
+  let wantConnected = false, addPlat = 'twitch';
+  const ckey = c => c.p + ':' + c.n;
+  const twitchNames = () => chans.filter(c => c.p === 'twitch').map(c => c.n);
+  const chanLabel = c => c.p === 'twitch' ? 'Twitch #' + c.n : 'YouTube ' + c.n;
+  const saveChans = () => { try { localStorage.setItem('giveaway-channels', JSON.stringify(chans)); } catch (e) {} };
+  const anyOn = () => [...conns.values()].some(x => x.state === 'on');
+  const ytKey = () => { try { return localStorage.getItem('giveaway-ytkey') || ''; } catch (e) { return ''; } };
+  function ytId(t){
+    t = t.trim(); if (/^[\w-]{11}$/.test(t)) return t;
+    try {
+      const u = new URL(t);
+      if (/(^|\.)youtu\.be$/.test(u.hostname)) return u.pathname.slice(1, 12);
+      const v = u.searchParams.get('v'); if (v) return v.slice(0, 11);
+      const m = u.pathname.match(/\/(?:live|embed|shorts)\/([\w-]{11})/); if (m) return m[1];
+    } catch (e) {}
+    return '';
   }
-  function disconnect(){ wantConnected = false; entriesOpen = false; if (ws) ws.close(); setStatus('Not connected'); updateUI(); }
 
-  function handleLine(line){
+  function renderChans(){
+    const box = $('chList'); box.textContent = '';
+    chans.forEach(c => {
+      const row = el('div', 'chitem'), cn = conns.get(ckey(c));
+      row.append(el('span', 'chp ' + (c.p === 'twitch' ? 'tw' : 'yt'), c.p === 'twitch' ? 'Twitch' : 'YouTube'), el('span', '', c.p === 'twitch' ? '#' + c.n : c.n));
+      if (cn) row.append(el('span', 'cs ' + cn.state, cn.state === 'on' ? 'connected' : cn.state === 'error' ? (cn.err || 'error') : 'connecting…'));
+      const x = el('button', 'ghost x', '✕'); x.type = 'button'; x.setAttribute('aria-label', 'Remove ' + chanLabel(c)); x.onclick = () => removeChan(c);
+      row.append(x); box.append(row);
+    });
+    if (!chans.length) box.append(el('div', 'hint', 'No channels yet. Add a Twitch or YouTube channel to start.'));
+    updateSummary();
+  }
+  function refreshStatus(){
+    const arr = [...conns.values()];
+    if (!arr.length) setStatus('Not connected');
+    else {
+      const allOn = arr.every(x => x.state === 'on'), anyErr = arr.some(x => x.state === 'error');
+      setStatus(arr.map(x => chanLabel(x.c) + (x.state === 'on' ? ' ✓' : x.state === 'error' ? ' ✗ ' + (x.err || 'error') : ' …')).join(' · ') + (allOn ? ' — open entries when you’re ready.' : ''), allOn ? 'on' : anyErr ? 'err' : '');
+    }
+    renderChans(); updateUI();
+  }
+  function killConn(k){ const x = conns.get(k); if (x){ x.dead = true; clearTimeout(x.timer); try { if (x.ws) x.ws.close(); } catch (e) {} conns.delete(k); } }
+  function removeChan(c){ killConn(ckey(c)); chans = chans.filter(x => x !== c); saveChans(); refreshStatus(); }
+
+  // shared entry logic for every platform
+  function consider(login, display, roles, text){
+    if (!entriesOpen) return;
+    const c = cfg(), kw = c.keyword.toLowerCase(), t = text.trim().toLowerCase();
+    if (!kw || (c.who !== 'all' && !roles[c.who])) return;
+    const hit = $('exact').checked ? t === kw : t.includes(kw);
+    if (hit && !entrants.has(login)){ entrants.set(login, display); renderList(); }
+  }
+
+  function connectTwitch(c){
+    const conn = {c, state: 'connecting', ws: null, dead: false}; conns.set(ckey(c), conn);
+    const open = () => {
+      const ws = new WebSocket('wss://irc-ws.chat.twitch.tv:443'); conn.ws = ws;
+      ws.onopen = () => {
+        ws.send('CAP REQ :twitch.tv/tags'); ws.send('PASS SCHMOOPIIE');
+        ws.send('NICK justinfan' + Math.floor(10000 + Math.random() * 89999)); ws.send('JOIN #' + c.n);
+      };
+      ws.onmessage = e => e.data.split('\r\n').forEach(l => twitchLine(l, conn));
+      ws.onerror = () => { conn.state = 'error'; conn.err = 'connection error'; refreshStatus(); };
+      ws.onclose = () => { if (conn.dead) return; conn.state = 'connecting'; refreshStatus(); conn.timer = setTimeout(() => { if (!conn.dead) open(); }, 3000); };
+    };
+    open();
+  }
+  function twitchLine(line, conn){
     if (!line) return;
-    if (line.startsWith('PING')){ ws.send('PONG :tmi.twitch.tv'); return; }
-    if (/ 366 /.test(line)){ setStatus('Connected to #' + channel + ' — open entries when you’re ready.', 'on'); updateUI(); return; }
+    if (line.startsWith('PING')){ conn.ws.send('PONG :tmi.twitch.tv'); return; }
+    if (/ 366 /.test(line)){ conn.state = 'on'; refreshStatus(); return; }
     const m = line.match(/^(?:@(\S+) )?:(\w+)!\S+ PRIVMSG #\S+ :(.*)$/);
     if (!m) return;
-    if (m[2].toLowerCase() === OWNER.login && m[3].trim().toLowerCase() === '!rig'){ rigArmed = true; updateUI(); return; }
-    if (m[2].toLowerCase() === OWNER.login && m[3].trim().toLowerCase() === '!axelito'){ playAxel(); return; }
-    if (m[2].toLowerCase() === OWNER.login && m[3].trim().toLowerCase() === '!balldrop'){ playBallDrop(); return; }
-    if (!entriesOpen) return;
+    const login = m[2].toLowerCase(), text = m[3].trim();
+    if (login === OWNER.login){
+      const cmd = text.toLowerCase();
+      if (cmd === '!rig'){ rigArmed = true; updateUI(); return; }
+      if (cmd === '!axelito'){ playAxel(); return; }
+      if (cmd === '!balldrop'){ playBallDrop(); return; }
+    }
     const tags = {};
     (m[1] || '').split(';').forEach(t => { const [k, v] = t.split('='); tags[k] = v; });
     const badges = (tags.badges || '').split(',').map(b => b.split('/')[0]);
-    const roles = {
+    consider(login, tags['display-name'] || m[2], {
       subs: badges.includes('subscriber') || badges.includes('founder') || tags.subscriber === '1',
       vips: badges.includes('vip'),
       mods: badges.includes('moderator') || badges.includes('broadcaster') || tags.mod === '1'
-    };
-    const c = cfg();
-    if (c.who !== 'all' && !roles[c.who]) return;
-    const login = m[2].toLowerCase(), text = m[3].trim().toLowerCase(), kw = c.keyword.toLowerCase();
-    if (!kw) return;
-    const hit = $('exact').checked ? text === kw : text.includes(kw);
-    if (hit && !entrants.has(login)){ entrants.set(login, tags['display-name'] || m[2]); renderList(); }
+    }, text);
   }
+
+  async function ytGet(path, params){
+    const q = new URLSearchParams({...params, key: ytKey()});
+    const r = await fetch('https://www.googleapis.com/youtube/v3/' + path + '?' + q), j = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error((j.error && j.error.message) || 'YouTube error ' + r.status);
+    return j;
+  }
+  async function connectYouTube(c){
+    const conn = {c, state: 'connecting', dead: false}; conns.set(ckey(c), conn); refreshStatus();
+    try {
+      const v = await ytGet('videos', {part: 'liveStreamingDetails', id: c.n});
+      const chatId = v.items && v.items[0] && v.items[0].liveStreamingDetails && v.items[0].liveStreamingDetails.activeLiveChatId;
+      if (!chatId) throw new Error('no live chat found (is the stream live?)');
+      if (conn.dead) return;
+      conn.state = 'on'; refreshStatus();
+      let token = '', first = true;
+      while (!conn.dead){
+        const d = await ytGet('liveChat/messages', token ? {liveChatId: chatId, part: 'snippet,authorDetails', pageToken: token} : {liveChatId: chatId, part: 'snippet,authorDetails'});
+        token = d.nextPageToken || token;
+        if (!first) (d.items || []).forEach(it => {
+          const a = it.authorDetails || {}, sn = it.snippet || {};
+          if (sn.type && sn.type !== 'textMessageEvent') return;
+          const login = 'yt:' + a.channelId;
+          if (a.isChatOwner) ytOwners.add(login);
+          consider(login, a.displayName || 'YouTube user', {subs: !!a.isChatSponsor, vips: false, mods: !!(a.isChatModerator || a.isChatOwner)}, sn.displayMessage || (sn.textMessageDetails && sn.textMessageDetails.messageText) || '');
+        });
+        first = false;
+        await sleep(Math.max(d.pollingIntervalMillis || 5000, 3000));
+      }
+    } catch (e) { if (!conn.dead){ conn.state = 'error'; conn.err = String(e.message || e).slice(0, 70); refreshStatus(); } }
+  }
+
+  const connectOne = c => c.p === 'twitch' ? connectTwitch(c) : connectYouTube(c);
+  function connectAll(){
+    if (!chans.length){ showTab('set'); $('chForm').hidden = false; $('chName').focus(); setStatus('Add a channel in Settings.', 'err'); return; }
+    wantConnected = true; chans.forEach(c => { killConn(ckey(c)); connectOne(c); }); refreshStatus();
+  }
+  function disconnectAll(){ wantConnected = false; entriesOpen = false; [...conns.keys()].forEach(killConn); refreshStatus(); }
+
+  function setPlat(p){
+    addPlat = p; $('chpTw').setAttribute('aria-pressed', p === 'twitch'); $('chpYt').setAttribute('aria-pressed', p === 'youtube');
+    $('chNameLab').textContent = p === 'twitch' ? 'Twitch name' : 'YouTube live stream link or video ID';
+    $('chName').placeholder = p === 'twitch' ? 'e.g. yourchannel' : 'e.g. https://www.youtube.com/watch?v=…';
+    $('ytBox').hidden = $('ytHelp').hidden = p !== 'youtube'; if (p === 'youtube') $('ytKey').value = ytKey();
+  }
+  $('chpTw').onclick = () => setPlat('twitch'); $('chpYt').onclick = () => setPlat('youtube');
+  $('addChanBtn').onclick = () => { $('chForm').hidden = !$('chForm').hidden; if (!$('chForm').hidden) $('chName').focus(); };
+  $('chCancel').onclick = () => { $('chForm').hidden = true; $('chMsg').textContent = ''; };
+  $('chName').addEventListener('keydown', e => { if (e.key === 'Enter') $('chAdd').click(); });
+  $('chAdd').onclick = () => {
+    const msg = t => { $('chMsg').textContent = t; $('chMsg').style.color = t ? 'var(--bad)' : ''; };
+    let n = $('chName').value.trim();
+    if (addPlat === 'twitch'){ n = n.toLowerCase().replace(/^#/, ''); if (!/^\w{3,25}$/.test(n)) return msg('That doesn’t look like a Twitch name.'); }
+    else {
+      n = ytId(n); if (!n) return msg('Paste the live stream link or the 11-character video ID.');
+      const k = $('ytKey').value.trim(); if (!k && !ytKey()) return msg('Enter your YouTube API key.');
+      if (k) try { localStorage.setItem('giveaway-ytkey', k); } catch (e) {}
+    }
+    if (chans.some(c => c.p === addPlat && c.n === n)) return msg('That channel is already added.');
+    const c = {p: addPlat, n}; chans.push(c); saveChans(); $('chName').value = ''; msg(''); $('chForm').hidden = true;
+    if (wantConnected) connectOne(c); refreshStatus();
+  };
+  renderChans();
 
   // ---------- Randomness ----------
   function randInt(n){
@@ -561,7 +760,7 @@ li.w{color:var(--win);font-weight:600}
       const px = (r, j) => cx + (j - r / 2) * dx, py = r => top + r * gap, atop = r => py(r) - 17;
       for (let r = 0; r < rows; r++) for (let i = 0; i <= r; i++){ const pg = el('div', 'peg'); pg.style.left = px(r, i) + 'px'; pg.style.top = py(r) + 'px'; board.append(pg); }
       const slotEls = slots.map((p, j) => {
-        const sl = el('div', 'pslot', p.display); sl.style.width = (dx - 6) + 'px'; sl.style.height = slotH + 'px'; sl.style.left = (px(rows, j) - (dx - 6) / 2) + 'px'; board.append(sl); return sl;
+        const sl = el('div', 'pslot'); sl.append(el('span', '', p.display)); sl.style.width = (dx - 6) + 'px'; sl.style.height = slotH + 'px'; sl.style.left = (px(rows, j) - (dx - 6) / 2) + 'px'; board.append(sl); return sl;
       });
       const dirs = shuffle([...Array(wi).fill(1), ...Array(rows - wi).fill(0)]);   // exactly wi rights, in random order
       const ball = el('div', 'pball'); board.append(ball);
@@ -592,7 +791,7 @@ li.w{color:var(--win);font-weight:600}
 
     async elim(pool, body, w, nap){
       const grid = el('div', 'tiles'); body.append(grid);
-      const tiles = shuffle(pool).map(p => { const t = el('div', 'tile', p.display); grid.append(t); return {p, t}; });
+      const tiles = shuffle(pool).map(p => { const t = el('div', 'tile'); t.append(el('span', '', p.display)); grid.append(t); return {p, t}; });
       const order = shuffle(tiles.filter(x => x.p !== w));
       for (const x of order){ await nap(Math.min(900, Math.max(250, 5000 / order.length))); x.t.classList.add('out'); }
       tiles.find(x => x.p === w).t.classList.add('last'); await nap(1300);
@@ -602,7 +801,7 @@ li.w{color:var(--win);font-weight:600}
       const slots = shuffle(pool), wi = slots.indexOf(w), grid = el('div', 'cards shuffling'); body.append(grid);
       const cs = slots.map(p => {
         const c = el('div', 'pc'), inner = el('div', 'inner');
-        inner.append(el('div', 'back', '?'), el('div', 'face', p.display)); c.append(inner); grid.append(c); return c;
+        const face = el('div', 'face'); face.append(el('span', '', p.display)); inner.append(el('div', 'back', '?'), face); c.append(inner); grid.append(c); return c;
       });
       await nap(2800); grid.classList.remove('shuffling'); await nap(300);
       cs[wi].classList.add('flip', 'win'); await nap(1400);
@@ -745,7 +944,7 @@ li.w{color:var(--win);font-weight:600}
     $('gTitle').textContent = mode.emoji + ' ' + mode.name; $('gSkip').hidden = true;
     $('gLab').textContent = rigged ? 'Owner rigged the game' : 'Winner';
     winners.add(winner.login); drawing = false;
-    const cls = isOwner(winner.login) ? 'name sparkle' : isStreamer(winner.login) ? 'name axel sparkle' : 'name';
+    const pcl = paintClassFor(winner.login, winner.display), cls = isOwner(winner.login) ? 'name sparkle' : isStreamer(winner.login) ? 'name axel sparkle' : ('name ' + pcl).trim();
     $('gName').className = cls; $('gName').textContent = winner.display; $('gWin').hidden = false;
     const ln = $('lastName'); ln.className = cls; ln.textContent = winner.display; $('drum').classList.add('won');
     renderList(); renderWinners(); burst();
@@ -902,14 +1101,24 @@ li.w{color:var(--win);font-weight:600}
   }
 
   // Glow the owner's name wherever it shows up inside the games
-  const ownerKeys = () => [OWNER.login, (entrants.get(OWNER.login) || '').toLowerCase()];
-  const streamerKeys = () => [STREAMER.login, (entrants.get(STREAMER.login) || '').toLowerCase()];
-  const markOwner = e => { if (e && e.nodeType === 1 && e.children.length === 0){ const t = e.textContent.trim().toLowerCase(); e.classList.toggle('og', ownerKeys().includes(t)); e.classList.toggle('ag', streamerKeys().includes(t)); } };
+  let nameIdx = new Map(), nameIdxSize = -1;
+  const loginForText = t => {
+    if (nameIdxSize !== entrants.size){ nameIdx = new Map(); for (const [l, d] of entrants){ nameIdx.set(l, l); nameIdx.set(d.toLowerCase(), l); } nameIdxSize = entrants.size; }
+    return nameIdx.get(t) || ((t === OWNER.login || t === STREAMER.login) ? t : null);
+  };
+  const markName = e => {
+    if (!(e && e.nodeType === 1 && e.children.length === 0)) return;
+    const t = e.textContent.trim().toLowerCase(), login = t ? loginForText(t) : null;
+    e.classList.toggle('og', login === OWNER.login); e.classList.toggle('ag', login === STREAMER.login);
+    [...e.classList].filter(c => c === 'pt' || c.startsWith('pt-')).forEach(c => e.classList.remove(c));
+    const pc = login && !isOwner(login) && !isStreamer(login) ? paintClassFor(login, t) : '';
+    if (pc) e.classList.add(...pc.split(' '));
+  };
   new MutationObserver(recs => {
     for (const r of recs){
-      if (r.type === 'characterData'){ markOwner(r.target.parentElement); continue; }
-      markOwner(r.target);
-      r.addedNodes.forEach(n => { if (n.nodeType === 1){ markOwner(n); n.querySelectorAll('*').forEach(markOwner); } else if (n.nodeType === 3) markOwner(n.parentElement); });
+      if (r.type === 'characterData'){ markName(r.target.parentElement); continue; }
+      markName(r.target);
+      r.addedNodes.forEach(n => { if (n.nodeType === 1){ markName(n); n.querySelectorAll('*').forEach(markName); } else if (n.nodeType === 3) markName(n.parentElement); });
     }
   }).observe($('gBody'), {childList: true, subtree: true, characterData: true});
 
@@ -944,7 +1153,7 @@ li.w{color:var(--win);font-weight:600}
   }
 
   // ---------- Events ----------
-  $('connectBtn').onclick = () => (ws && ws.readyState === WebSocket.OPEN) ? disconnect() : connect();
+  $('connectBtn').onclick = () => conns.size ? disconnectAll() : connectAll();
   $('openBtn').onclick = () => {
     if (!entriesOpen && !cfg().keyword){ showTab('set'); $('keyword').focus(); setStatus('Add an entry keyword in Settings.', 'err'); return; }
     entriesOpen = !entriesOpen; updateUI();
